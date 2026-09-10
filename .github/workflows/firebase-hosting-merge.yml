@@ -1,0 +1,94 @@
+# autopub_f — main 에 머지되면 Firebase Hosting 라이브 채널로 배포한다.
+# 절차 원본: ~/dev/skill/autopub_f/SKILL.md. Cloudflare(wrangler)로는 배포하지 않는다.
+name: Deploy to Firebase Hosting (autopub_f)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-live
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # 로컬과 같은 pnpm 을 쓴다. package.json 의 packageManager 로 고정하지 않는 이유 —
+      # pnpm 12 는 그러면 lockfile 에 맥 전용 실행파일(@pnpm/exe.darwin-arm64)을 적어 리눅스 러너와 어긋난다.
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.3.4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build
+
+      # 서비스계정은 `firebase init hosting:github` 가 이 이름으로 저장소 시크릿에 넣는다.
+      # 아직 없으면 빌드 검증까지만 하고 배포는 건너뛴다 — 빨간 실패로 쌓이지 않게.
+      - name: 배포 자격 확인
+        id: sa
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_TRAVELPROMOTION }}
+        run: |
+          if [ -z "$SA" ]; then
+            echo "::notice::FIREBASE_SERVICE_ACCOUNT_TRAVELPROMOTION 시크릿이 없어 배포를 건너뜁니다. firebase init hosting:github 로 등록하세요."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Firebase Hosting 배포
+        if: steps.sa.outputs.ready == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_TRAVELPROMOTION }}
+          channelId: live
+          projectId: travelpromotion
+
+      # 커스텀 도메인을 Firebase 에 등록하고, Firebase 가 요구하는 레코드를 Cloudflare DNS 에 넣는다.
+      # 멱등이라 매 배포마다 돌아도 된다 — 이미 연결돼 있으면 아무것도 바꾸지 않는다.
+      # --takeover: 이 도메인을 쥐고 있던 Cloudflare 워커 커스텀 도메인·프록시 레코드를 걷어낸다 (이전 완료 후엔 할 일이 없다)
+      - name: 도메인 자격 확인
+        id: dns
+        if: steps.sa.outputs.ready == 'true'
+        env:
+          CF: ${{ secrets.CLOUDFLARE_DNS_TOKEN }}
+        run: |
+          if [ -z "$CF" ]; then
+            echo "::notice::CLOUDFLARE_DNS_TOKEN 시크릿이 없어 도메인 자동 연결을 건너뜁니다."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 커스텀 도메인 · Cloudflare DNS 자동 연결
+        if: steps.dns.outputs.ready == 'true'
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_TRAVELPROMOTION }}
+          CLOUDFLARE_DNS_TOKEN: ${{ secrets.CLOUDFLARE_DNS_TOKEN }}
+        # 종료코드 2 는 "레코드 반영, 인증서 발급 대기" — 실패가 아니다. 다음 실행이 이어서 확인한다.
+        run: |
+          set +e
+          node .github/autopub_f/firebase-domain.mjs \
+            --project travelpromotion --site travelpromotion \
+            --domain travelpromotion.tipspedia.kr --takeover --delete-worker --wait 600
+          code=$?
+          [ "$code" -eq 0 ] || [ "$code" -eq 2 ] || exit "$code"
+
+      - name: 라이브 확인
+        if: steps.sa.outputs.ready == 'true'
+        run: |
+          curl -s -o /dev/null -w "web.app %{http_code}\n" https://travelpromotion.web.app/
+          curl -sI https://travelpromotion.tipspedia.kr/ | grep -iE '^HTTP|^server|cf-ray' || true
