@@ -15,14 +15,15 @@ export const DealCard: React.FC<DealCardProps> = ({
   onToggleLike,
   onReserve,
 }) => {
-  const [remainingSeconds, setRemainingSeconds] = useState<number>(deal.initialSeconds);
+  const [remainingSeconds, setRemainingSeconds] = useState<number>(deal.initialSeconds ?? 0);
 
   useEffect(() => {
+    if (!deal.initialSeconds) return;
     const timer = setInterval(() => {
       setRemainingSeconds((prev: number) => (prev > 0 ? prev - 1 : 0));
     }, 1000);
     return () => clearInterval(timer);
-  }, []);
+  }, [deal.initialSeconds]);
 
   const formatTime = (totalSec: number) => {
     const hrs = String(Math.floor(totalSec / 3600)).padStart(2, '0');
@@ -31,8 +32,8 @@ export const DealCard: React.FC<DealCardProps> = ({
     return `${hrs}:${mins}:${secs}`;
   };
 
-  const formattedSalePrice = deal.salePrice.toLocaleString('ko-KR');
-  const formattedOriginPrice = deal.originalPrice.toLocaleString('ko-KR');
+  // 판매처에서 확인한 값이 있을 때만 숫자를 보인다. 없으면 '판매처에서 확인' 안내로 대신한다.
+  const hasPrice = deal.salePrice != null;
 
   return (
     <article className="deal-card glass-card" id={`deal-${deal.id}`}>
@@ -48,16 +49,22 @@ export const DealCard: React.FC<DealCardProps> = ({
           }}
         />
 
-        <div className="badge-discount">-{deal.discountRate}%</div>
+        {deal.discountRate != null && <div className="badge-discount">-{deal.discountRate}%</div>}
 
         {deal.highlightTag && (
           <div className="badge-tag-highlight">{deal.highlightTag}</div>
         )}
 
-        <div className="timer-pill">
-          <Clock size={12} color="#fbbf24" />
-          <span>마감까지 {formatTime(remainingSeconds)}</span>
-        </div>
+        {deal.initialSeconds != null && (
+          <div className="timer-pill">
+            <Clock size={12} color="#fbbf24" />
+            <span>마감까지 {formatTime(remainingSeconds)}</span>
+          </div>
+        )}
+
+        {deal.imageCredit && (
+          <span className="photo-credit">Photo: {deal.imageCredit} / Unsplash</span>
+        )}
 
         <button
           className={`btn-like-heart ${isLiked ? 'liked' : ''}`}
@@ -77,9 +84,11 @@ export const DealCard: React.FC<DealCardProps> = ({
             <span>{deal.countryFlag}</span>
             <span>{deal.location}</span>
           </span>
-          <span className="card-rating">
-            ★ {deal.rating.toFixed(2)} ({deal.reviewCount}개)
-          </span>
+          {deal.rating != null && (
+            <span className="card-rating">
+              ★ {deal.rating.toFixed(2)} ({deal.reviewCount ?? 0}개)
+            </span>
+          )}
         </div>
 
         <h3 className="card-title" title={deal.title}>
@@ -96,13 +105,23 @@ export const DealCard: React.FC<DealCardProps> = ({
         </ul>
 
         <div className="card-price-row">
-          <div>
-            <span className="price-origin">{formattedOriginPrice}원</span>
-            <div className="price-sale">
-              <span className="num">{formattedSalePrice}</span>
-              <span className="unit">원~</span>
+          {hasPrice ? (
+            <div>
+              {deal.originalPrice != null && (
+                <span className="price-origin">{deal.originalPrice.toLocaleString('ko-KR')}원</span>
+              )}
+              <div className="price-sale">
+                <span className="num">{deal.salePrice!.toLocaleString('ko-KR')}</span>
+                <span className="unit">원~</span>
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="price-note">
+              요금은 날짜별로 달라요
+              <br />
+              <strong>{deal.affiliatePartner ?? '판매처'}에서 실시간 확인</strong>
+            </div>
+          )}
 
           {deal.affiliateUrl ? (
             <a

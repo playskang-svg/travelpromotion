@@ -16,10 +16,10 @@ interface DealsSectionProps {
 
 const CATEGORIES: { label: string; value: CategoryType }[] = [
   { label: '전체보기', value: 'all' },
-  { label: '휴양 풀빌라', value: 'resort' },
-  { label: '유럽 낭만', value: 'europe' },
-  { label: '아시아 힐링', value: 'asia' },
-  { label: '특가 항공권', value: 'flight' },
+  { label: '도쿄', value: 'tokyo' },
+  { label: '오사카', value: 'osaka' },
+  { label: '후쿠오카', value: 'fukuoka' },
+  { label: '입장권', value: 'ticket' },
 ];
 
 export const DealsSection: React.FC<DealsSectionProps> = ({
@@ -38,15 +38,15 @@ export const DealsSection: React.FC<DealsSectionProps> = ({
         <div className="section-header-row">
           <div>
             <span className="section-tag">
-              {isShowingLikedOnly ? 'MY WISHLIST' : "TODAY'S FLASH SALE"}
+              {isShowingLikedOnly ? 'MY WISHLIST' : 'JAPAN PICKS'}
             </span>
             <h2 className="section-title">
-              {isShowingLikedOnly ? '내가 찜한 한정 특가 목록' : '실시간 타임 한정 특가 프로모션'}
+              {isShowingLikedOnly ? '내가 찜한 상품' : '도쿄·오사카·후쿠오카 인기 숙소 & 입장권'}
             </h2>
             <p className="section-desc">
               {isShowingLikedOnly
-                ? `총 ${deals.length}개의 마음에 드는 특가 상품이 저장되어 있습니다.`
-                : 'Firebase 클라우드에서 실시간 동기화되는 오늘의 슈퍼 얼리버드 핫딜'}
+                ? `총 ${deals.length}개의 상품을 찜해 두었습니다.`
+                : '예약 신청을 누르면 아고다·클룩의 해당 상품 페이지에서 날짜별 실시간 요금으로 예약합니다.'}
             </p>
           </div>
 

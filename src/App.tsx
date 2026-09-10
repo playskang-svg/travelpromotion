@@ -23,9 +23,9 @@ export const App: React.FC = () => {
   const [likedDealIds, setLikedDealIds] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem('tp_liked_deals');
-      return saved ? JSON.parse(saved) : ['deal-bali'];
+      return saved ? JSON.parse(saved) : [];
     } catch {
-      return ['deal-bali'];
+      return [];
     }
   });
   const [isShowingLikedOnly, setIsShowingLikedOnly] = useState(false);

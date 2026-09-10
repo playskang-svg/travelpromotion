@@ -68,11 +68,11 @@ export const SearchWidget: React.FC<SearchWidgetProps> = ({
               onFilterChange({ ...filters, theme: e.target.value })
             }
           >
-            <option value="all">전체 특가</option>
-            <option value="resort">풀빌라 / 5성급 리조트</option>
-            <option value="europe">유럽 낭만 패키지</option>
-            <option value="asia">아시아 힐링 온천</option>
-            <option value="flight">얼리버드 특가 항공</option>
+            <option value="all">전체</option>
+            <option value="tokyo">도쿄 숙소</option>
+            <option value="osaka">오사카 숙소</option>
+            <option value="fukuoka">후쿠오카 숙소</option>
+            <option value="ticket">입장권·패스</option>
           </select>
         </div>
 

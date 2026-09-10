@@ -1,21 +1,29 @@
-export type CategoryType = 'all' | 'resort' | 'europe' | 'asia' | 'flight';
+export type DealCategory = 'tokyo' | 'osaka' | 'fukuoka' | 'ticket';
+export type CategoryType = 'all' | DealCategory;
 
 export interface Deal {
   id: string;
-  category: 'resort' | 'europe' | 'asia' | 'flight';
+  category: DealCategory;
   title: string;
   badgeText?: string;
   location: string;
   country: string;
   countryFlag: string;
-  rating: number;
-  reviewCount: number;
-  originalPrice: number;
-  salePrice: number;
-  discountRate: number;
   image: string;
+  /** 사진 촬영자 (Unsplash). 사진은 호텔이 아니라 그 지역 사진이다 */
+  imageCredit?: string;
+  /** 확인된 사실만 쓴다. 요금·잔여 수량처럼 판매처에서 바뀌는 값은 넣지 않는다 */
   inclusions: string[];
-  initialSeconds: number;
+  /*
+   * 아래는 판매처에서 확인한 실제 값이 있을 때만 채운다. 비어 있으면 카드에 표시하지 않는다.
+   * 지어낸 정가·할인율·마감 카운트다운은 표시광고법상 거짓·과장 광고가 된다.
+   */
+  rating?: number;
+  reviewCount?: number;
+  originalPrice?: number;
+  salePrice?: number;
+  discountRate?: number;
+  initialSeconds?: number;
   isPopular?: boolean;
   highlightTag?: string;
   /**
