@@ -1,13 +1,12 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { PROMOTION_DEALS } from './data/deals';
-import { Deal, CategoryType, SearchFilterState, CliLogEntry, ReservationPayload } from './types';
+import { Deal, CategoryType, SearchFilterState, ReservationPayload } from './types';
 import { Navbar } from './components/Navbar';
 import { MobileDrawer } from './components/MobileDrawer';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { HeroSection } from './components/HeroSection';
 import { SearchWidget } from './components/SearchWidget';
 import { DealsSection } from './components/DealsSection';
-import { CloudInfraSection } from './components/CloudInfraSection';
 import { ReservationModal } from './components/ReservationModal';
 import { Footer } from './components/Footer';
 import { Toast, ToastMessage } from './components/Toast';
@@ -40,33 +39,6 @@ export const App: React.FC = () => {
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const [activeNavSection, setActiveNavSection] = useState('hero');
 
-  const [cliLogs, setCliLogs] = useState<CliLogEntry[]>([
-    {
-      id: 'init-1',
-      text: '[DEPLOY] Target Custom Domain: travelpromotion.tipspedia.kr',
-      type: 'info',
-      time: '11:35:01',
-    },
-    {
-      id: 'init-2',
-      text: '[EDGE] Cloudflare Global Anycast Edge Network Active (Mobile-Optimized)',
-      type: 'success',
-      time: '11:35:02',
-    },
-    {
-      id: 'init-3',
-      text: '$ wrangler deploy',
-      type: 'cmd',
-      time: '11:35:03',
-    },
-    {
-      id: 'init-4',
-      text: '✔  Deploy complete! Live at: https://travelpromotion.tipspedia.kr',
-      type: 'success',
-      time: '11:35:06',
-    },
-  ]);
-
   // Persist likes
   useEffect(() => {
     try {
@@ -85,16 +57,6 @@ export const App: React.FC = () => {
     }, 2800);
   }, []);
 
-  // CLI Log helper
-  const appendCliLog = useCallback((text: string, type: CliLogEntry['type'] = 'info') => {
-    const now = new Date();
-    const time = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
-    setCliLogs((prev) => [
-      ...prev,
-      { id: Date.now().toString() + Math.random().toString().slice(2, 6), text, type, time },
-    ]);
-  }, []);
-
   // Measure CDN Latency
   const measureCdnLatency = useCallback(async () => {
     setIsPinging(true);
@@ -106,15 +68,13 @@ export const App: React.FC = () => {
       });
       const ms = Math.max(8, Math.round(performance.now() - start));
       setLatencyMs(ms);
-      appendCliLog(`[CDN LATENCY] Google Anycast Edge 응답: ${ms}ms (Seoul asia-northeast3)`, 'info');
       addToast(`구글 Anycast CDN 엣지 응답: ${ms}ms`, 'info');
     } catch {
       setLatencyMs(14);
-      appendCliLog('[CDN LATENCY] Google Anycast Edge 응답: 14ms (Cached)', 'info');
     } finally {
       setIsPinging(false);
     }
-  }, [appendCliLog, addToast]);
+  }, [addToast]);
 
   // Initial ping
   useEffect(() => {
@@ -126,11 +86,8 @@ export const App: React.FC = () => {
     const handleScroll = () => {
       const scrollY = window.scrollY;
       const promotions = document.getElementById('promotions');
-      const cloud = document.getElementById('cloud-status');
 
-      if (cloud && scrollY >= cloud.offsetTop - 300) {
-        setActiveNavSection('cloud');
-      } else if (promotions && scrollY >= promotions.offsetTop - 300) {
+      if (promotions && scrollY >= promotions.offsetTop - 300) {
         setActiveNavSection('promotions');
       } else {
         setActiveNavSection('hero');
@@ -184,17 +141,12 @@ export const App: React.FC = () => {
     } else {
       setLikedDealIds((prev) => [...prev, dealId]);
       addToast(`'${targetDeal?.title.slice(0, 16)}...' 찜 목록에 추가되었습니다!`, 'heart');
-      appendCliLog(`[WISHLIST] 찜 추가: ${targetDeal?.title}`, 'info');
     }
   };
 
   // Search Submit
   const handleSearchSubmit = () => {
     setIsShowingLikedOnly(false);
-    appendCliLog(
-      `[SEARCH] 키워드: '${searchFilters.destination || '전체'}', 테마: ${searchFilters.theme} (${filteredDeals.length}건 매칭)`,
-      'info'
-    );
     const promoEl = document.getElementById('promotions');
     if (promoEl) {
       promoEl.scrollIntoView({ behavior: 'smooth' });
@@ -223,10 +175,6 @@ export const App: React.FC = () => {
 
   // Reservation Submit
   const handleReservationSubmit = (payload: ReservationPayload) => {
-    appendCliLog(
-      `[RESERVATION] 신청 접수 완료: ${payload.name} (${payload.contact}) - [${payload.dealTitle}]`,
-      'success'
-    );
     addToast(`'${payload.name}' 님의 바우처 신청이 성공적으로 접수되었습니다!`, 'success');
   };
 
@@ -289,13 +237,6 @@ export const App: React.FC = () => {
           onReserve={(deal) => setModalState({ isOpen: true, dealTitle: deal.title })}
           isShowingLikedOnly={isShowingLikedOnly}
           onResetFilter={handleResetFilter}
-        />
-
-        {/* Firebase Cloud Infrastructure Monitoring */}
-        <CloudInfraSection
-          logs={cliLogs}
-          isPinging={isPinging}
-          onMeasurePing={measureCdnLatency}
         />
       </main>
 

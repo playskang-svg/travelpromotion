@@ -1,5 +1,5 @@
 import React from 'react';
-import { Compass, Flame, Search, Heart, Server } from 'lucide-react';
+import { Compass, Flame, Search, Heart } from 'lucide-react';
 
 interface MobileBottomNavProps {
   likedCount: number;
@@ -49,14 +49,6 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
         <Heart size={20} />
         <span>찜목록</span>
         {likedCount > 0 && <span className="bottom-badge">{likedCount}</span>}
-      </button>
-
-      <button
-        className={`bottom-nav-item ${activeSection === 'cloud' && !isShowingLikedOnly ? 'active' : ''}`}
-        onClick={() => onNavigate('cloud-status')}
-      >
-        <Server size={20} />
-        <span>인프라</span>
       </button>
     </nav>
   );
