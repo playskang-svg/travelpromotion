@@ -104,12 +104,24 @@ export const DealCard: React.FC<DealCardProps> = ({
             </div>
           </div>
 
-          <button
-            className="btn-reserve"
-            onClick={() => onReserve(deal)}
-          >
-            예약 신청
-          </button>
+          {deal.affiliateUrl ? (
+            <a
+              className="btn-reserve"
+              href={deal.affiliateUrl}
+              target="_blank"
+              rel="nofollow sponsored noopener"
+              title={`${deal.affiliatePartner ?? '제휴 판매처'}에서 예약`}
+            >
+              예약 신청
+            </a>
+          ) : (
+            <button
+              className="btn-reserve"
+              onClick={() => onReserve(deal)}
+            >
+              예약 신청
+            </button>
+          )}
         </div>
       </div>
     </article>
