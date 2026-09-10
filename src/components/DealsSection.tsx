@@ -117,6 +117,14 @@ export const DealsSection: React.FC<DealsSectionProps> = ({
             ))}
           </div>
         )}
+
+        {/* 공정위 추천·보증 심사지침 — 제휴 링크가 하나라도 있으면 같은 화면에 대가성을 밝힌다 */}
+        {deals.some((d) => d.affiliateUrl) && (
+          <p className="affiliate-disclosure">
+            ‘예약 신청’ 버튼은 제휴 판매처로 연결되며, 이를 통해 예약하면 운영자가 일정액의 수수료를 받을 수 있습니다.
+            실제 요금·조건은 판매처 페이지 기준입니다.
+          </p>
+        )}
       </div>
     </section>
   );
