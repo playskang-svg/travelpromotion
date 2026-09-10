@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, ShieldCheck, Zap, Globe2, Clock } from 'lucide-react';
+import { ShieldCheck, Zap, Globe2, Clock } from 'lucide-react';
 
 interface HeroSectionProps {
   children: React.ReactNode;
@@ -18,11 +18,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ children }) => {
       </div>
 
       <div className="container hero-content">
-        <div className="hero-eyebrow">
-          <Sparkles size={14} className="sparkle-icon" color="#fbbf24" />
-          <span>Google Cloud & Firebase 글로벌 엣지 가속 적용</span>
-        </div>
-
         <h1 className="hero-title">
           가장 떠나고 싶었던 순간,<br />
           <span className="text-gradient">독점 특가 프로모션</span>으로 만나보세요
