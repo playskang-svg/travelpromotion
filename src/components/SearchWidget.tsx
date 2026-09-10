@@ -1,143 +1,222 @@
-import React, { useState } from 'react';
-import { MapPin, Tag, Calendar, ArrowRight, Sparkles } from 'lucide-react';
-import { SearchFilterState } from '../types';
+import React, { useMemo, useState } from 'react';
+import {
+  ArrowLeftRight,
+  CalendarDays,
+  ExternalLink,
+  PlaneLanding,
+  PlaneTakeoff,
+  Search,
+  Users,
+} from 'lucide-react';
+import { buildTripComFlightUrl, FlightTripType } from '../data/tripcom';
 
-interface SearchWidgetProps {
-  filters: SearchFilterState;
-  onFilterChange: (filters: SearchFilterState) => void;
-  onSearchSubmit: () => void;
-}
+const AIRPORTS = [
+  { code: 'SEL', label: '서울 (인천·김포)' },
+  { code: 'PUS', label: '부산 (김해)' },
+  { code: 'CJU', label: '제주' },
+  { code: 'TAE', label: '대구' },
+  { code: 'CJJ', label: '청주' },
+  { code: 'TYO', label: '도쿄' },
+  { code: 'OSA', label: '오사카' },
+  { code: 'FUK', label: '후쿠오카' },
+  { code: 'SPK', label: '삿포로' },
+  { code: 'OKA', label: '오키나와' },
+  { code: 'DAD', label: '다낭' },
+  { code: 'BKK', label: '방콕' },
+  { code: 'HKG', label: '홍콩' },
+  { code: 'TPE', label: '타이베이' },
+  { code: 'SIN', label: '싱가포르' },
+  { code: 'PAR', label: '파리' },
+] as const;
 
-const QUICK_TAGS = [
-  { label: '발리 풀빌라', value: '발리' },
-  { label: '파리 에펠탑', value: '파리' },
-  { label: '후지산 료칸', value: '후지산' },
-  { label: '유럽 직항 항공', value: '유럽' },
-  { label: '다낭 비치 빌라', value: '다낭' },
-];
+const POPULAR_ROUTES = [
+  { label: '서울 → 도쿄', origin: 'SEL', destination: 'TYO' },
+  { label: '서울 → 오사카', origin: 'SEL', destination: 'OSA' },
+  { label: '서울 → 후쿠오카', origin: 'SEL', destination: 'FUK' },
+  { label: '부산 → 도쿄', origin: 'PUS', destination: 'TYO' },
+] as const;
 
-export const SearchWidget: React.FC<SearchWidgetProps> = ({
-  filters,
-  onFilterChange,
-  onSearchSubmit,
-}) => {
-  const [isSearching, setIsSearching] = useState(false);
+const formatLocalDate = (date: Date) => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSearching(true);
-    setTimeout(() => {
-      setIsSearching(false);
-      onSearchSubmit();
-    }, 350);
+const dateAfter = (days: number) => {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  return formatLocalDate(date);
+};
+
+export const SearchWidget: React.FC = () => {
+  const [tripType, setTripType] = useState<FlightTripType>('roundtrip');
+  const [origin, setOrigin] = useState('SEL');
+  const [destination, setDestination] = useState('TYO');
+  const [departureDate, setDepartureDate] = useState(() => dateAfter(7));
+  const [returnDate, setReturnDate] = useState(() => dateAfter(11));
+  const [adults, setAdults] = useState(1);
+  const [error, setError] = useState('');
+  const minimumDate = useMemo(() => dateAfter(1), []);
+
+  const swapAirports = () => {
+    setOrigin(destination);
+    setDestination(origin);
+    setError('');
   };
 
-  const handleQuickTag = (val: string) => {
-    onFilterChange({ ...filters, destination: val });
-    onSearchSubmit();
+  const selectRoute = (route: (typeof POPULAR_ROUTES)[number]) => {
+    setOrigin(route.origin);
+    setDestination(route.destination);
+    setError('');
+  };
+
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+
+    if (origin === destination) {
+      setError('출발지와 도착지는 서로 달라야 합니다.');
+      return;
+    }
+
+    if (tripType === 'roundtrip' && returnDate <= departureDate) {
+      setError('오는 날은 가는 날보다 뒤여야 합니다.');
+      return;
+    }
+
+    setError('');
+    const tripComUrl = buildTripComFlightUrl({
+      tripType,
+      origin,
+      destination,
+      departureDate,
+      returnDate,
+      adults,
+    });
+    window.open(tripComUrl, '_blank', 'noopener,noreferrer');
   };
 
   return (
     <div className="search-widget-card glass-card" id="search-widget">
-      <form onSubmit={handleSubmit} className="search-form-row">
+      <div className="flight-search-topline">
+        <div>
+          <span className="flight-search-kicker">TRIP.COM 항공권</span>
+          <h2>어디로 떠날 계획이신가요?</h2>
+        </div>
+        <div className="trip-type-toggle" aria-label="여정 유형">
+          <button
+            type="button"
+            className={tripType === 'roundtrip' ? 'active' : ''}
+            onClick={() => setTripType('roundtrip')}
+          >
+            왕복
+          </button>
+          <button
+            type="button"
+            className={tripType === 'oneway' ? 'active' : ''}
+            onClick={() => setTripType('oneway')}
+          >
+            편도
+          </button>
+        </div>
+      </div>
+
+      <form onSubmit={handleSubmit} className="flight-search-form">
+        <div className="route-fields">
+          <div className="search-field">
+            <label htmlFor="flight-origin">
+              <PlaneTakeoff size={14} /> 출발지
+            </label>
+            <select id="flight-origin" value={origin} onChange={(event) => setOrigin(event.target.value)}>
+              {AIRPORTS.map((airport) => (
+                <option key={airport.code} value={airport.code}>{airport.label} ({airport.code})</option>
+              ))}
+            </select>
+          </div>
+
+          <button type="button" className="swap-airports" onClick={swapAirports} aria-label="출발지와 도착지 바꾸기">
+            <ArrowLeftRight size={18} />
+          </button>
+
+          <div className="search-field">
+            <label htmlFor="flight-destination">
+              <PlaneLanding size={14} /> 도착지
+            </label>
+            <select id="flight-destination" value={destination} onChange={(event) => setDestination(event.target.value)}>
+              {AIRPORTS.map((airport) => (
+                <option key={airport.code} value={airport.code}>{airport.label} ({airport.code})</option>
+              ))}
+            </select>
+          </div>
+        </div>
+
         <div className="search-field">
-          <label htmlFor="input-dest">
-            <MapPin size={13} color="#f59e0b" /> 여행지
+          <label htmlFor="flight-departure">
+            <CalendarDays size={14} /> 가는 날
           </label>
           <input
-            type="text"
-            id="input-dest"
-            placeholder="발리, 파리, 일본, 다낭..."
-            value={filters.destination}
-            onChange={(e) =>
-              onFilterChange({ ...filters, destination: e.target.value })
-            }
+            id="flight-departure"
+            type="date"
+            min={minimumDate}
+            value={departureDate}
+            onChange={(event) => setDepartureDate(event.target.value)}
+            required
           />
         </div>
 
-        <div className="divider-v" />
+        {tripType === 'roundtrip' && (
+          <div className="search-field">
+            <label htmlFor="flight-return">
+              <CalendarDays size={14} /> 오는 날
+            </label>
+            <input
+              id="flight-return"
+              type="date"
+              min={departureDate || minimumDate}
+              value={returnDate}
+              onChange={(event) => setReturnDate(event.target.value)}
+              required
+            />
+          </div>
+        )}
 
-        <div className="search-field">
-          <label htmlFor="select-type">
-            <Tag size={13} color="#06b6d4" /> 테마 카테고리
+        <div className="search-field traveler-field">
+          <label htmlFor="flight-adults">
+            <Users size={14} /> 성인
           </label>
-          <select
-            id="select-type"
-            value={filters.theme}
-            onChange={(e) =>
-              onFilterChange({ ...filters, theme: e.target.value })
-            }
-          >
-            <option value="all">전체</option>
-            <option value="tokyo">도쿄 숙소</option>
-            <option value="osaka">오사카 숙소</option>
-            <option value="fukuoka">후쿠오카 숙소</option>
-            <option value="ticket">입장권·패스</option>
-          </select>
-        </div>
-
-        <div className="divider-v" />
-
-        <div className="search-field">
-          <label htmlFor="select-period">
-            <Calendar size={13} color="#10b981" /> 출발 일정
-          </label>
-          <select
-            id="select-period"
-            value={filters.period}
-            onChange={(e) =>
-              onFilterChange({ ...filters, period: e.target.value })
-            }
-          >
-            <option value="all">전체 출발 일정</option>
-            <option value="next-month">이번 달 & 다음 달 출발</option>
-            <option value="summer">얼리버드 휴가 특가</option>
-            <option value="weekend">주말 깜짝 번개 출발</option>
+          <select id="flight-adults" value={adults} onChange={(event) => setAdults(Number(event.target.value))}>
+            {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((count) => (
+              <option key={count} value={count}>{count}명</option>
+            ))}
           </select>
         </div>
 
         <button type="submit" className="btn-search" id="btn-search-trigger">
-          {isSearching ? (
-            <span>검색 중...</span>
-          ) : (
-            <>
-              <span>프로모션 검색</span>
-              <ArrowRight size={16} />
-            </>
-          )}
+          <Search size={17} />
+          <span>트립닷컴 항공권 검색</span>
+          <ExternalLink size={15} />
         </button>
       </form>
 
-      {/* Quick Filter Tag Buttons */}
+      {error && <p className="flight-search-error" role="alert">{error}</p>}
+
       <div className="quick-tags-container">
-        <span className="quick-tag-label">추천 핫딜:</span>
-        {QUICK_TAGS.map((tag) => (
+        <span className="quick-tag-label">인기 노선:</span>
+        {POPULAR_ROUTES.map((route) => (
           <button
-            key={tag.value}
+            key={route.label}
             type="button"
-            className={`quick-tag-btn ${
-              filters.destination === tag.value ? 'active' : ''
-            }`}
-            onClick={() => handleQuickTag(tag.value)}
+            className={`quick-tag-btn ${origin === route.origin && destination === route.destination ? 'active' : ''}`}
+            onClick={() => selectRoute(route)}
           >
-            <Sparkles size={11} style={{ display: 'inline', marginRight: 4 }} />
-            {tag.label}
+            {route.label}
           </button>
         ))}
-        {filters.destination && (
-          <button
-            type="button"
-            className="quick-tag-btn"
-            style={{ color: '#ef4444' }}
-            onClick={() => {
-              onFilterChange({ ...filters, destination: '' });
-              onSearchSubmit();
-            }}
-          >
-            ✕ 검색어 초기화
-          </button>
-        )}
       </div>
+
+      <p className="affiliate-notice">
+        세시간전 제휴 트립닷컴 항공권 검색으로 이동합니다. 예약이 이루어지면 수수료를 제공받을 수 있습니다.
+      </p>
     </div>
   );
 };
