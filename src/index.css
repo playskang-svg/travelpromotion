@@ -388,6 +388,22 @@ body {
   .mobile-bottom-nav { display: flex; }
 }
 
+@media (max-width: 640px) {
+  .nav-actions .cdn-latency-pill,
+  .nav-actions .btn-primary-gradient {
+    display: none;
+  }
+
+  .nav-actions {
+    gap: 0;
+  }
+
+  .logo-title {
+    font-size: 1.18rem;
+  }
+
+}
+
 .bottom-nav-item {
   display: flex;
   flex-direction: column;
@@ -507,6 +523,13 @@ body {
   }
 }
 
+@media (max-width: 640px) {
+  .hero-title {
+    font-size: 1.85rem;
+    word-break: keep-all;
+  }
+}
+
 .text-gradient {
   background: linear-gradient(135deg, #fbbf24 0%, #f97316 60%, #f43f5e 100%);
   -webkit-background-clip: text;
@@ -531,25 +554,100 @@ body {
 
 /* Search Widget */
 .search-widget-card {
-  padding: 16px;
+  padding: 20px;
+  min-width: 0;
+  overflow: hidden;
   border-radius: var(--radius-lg);
   box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.12);
   margin-bottom: 24px;
 }
 
-.search-form-row {
+.flight-search-topline {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  text-align: left;
 }
 
-@media (min-width: 840px) {
-  .search-form-row {
-    flex-direction: row;
-    padding: 6px;
-  }
+.flight-search-kicker {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--accent-amber);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.flight-search-topline h2 {
+  color: var(--text-pure);
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 2vw, 1.48rem);
+  line-height: 1.25;
+}
+
+.trip-type-toggle {
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-full);
+  background: rgba(3, 7, 18, 0.55);
+}
+
+.trip-type-toggle button {
+  min-width: 62px;
+  padding: 7px 13px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.trip-type-toggle button.active {
+  background: var(--accent-gold);
+  color: #07101f;
+}
+
+.flight-search-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  min-width: 0;
+}
+
+.route-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 38px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.swap-airports {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: end;
+  margin-bottom: 9px;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: 50%;
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--accent-amber);
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.swap-airports:hover {
+  transform: rotate(180deg);
+  background: rgba(245, 158, 11, 0.2);
 }
 
 .search-field {
@@ -558,14 +656,11 @@ body {
   flex-direction: column;
   gap: 6px;
   text-align: left;
-  padding: 6px 12px;
-}
-
-@media (min-width: 840px) {
-  .search-field {
-    flex: 1;
-    padding: 4px 16px;
-  }
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: var(--radius-sm);
+  background: rgba(3, 7, 18, 0.46);
 }
 
 .search-field label {
@@ -589,6 +684,9 @@ body {
   font-family: inherit;
   font-weight: 600;
   width: 100%;
+  min-height: 24px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .search-field select {
@@ -602,17 +700,12 @@ body {
   color: #fff;
 }
 
-.divider-v {
-  width: 1px;
-  height: 40px;
-  background: rgba(255, 255, 255, 0.1);
-  display: none;
+.search-field input[type='date'] {
+  color-scheme: dark;
 }
 
-@media (min-width: 840px) {
-  .divider-v {
-    display: block;
-  }
+.traveler-field {
+  min-width: 108px;
 }
 
 .btn-search {
@@ -634,11 +727,18 @@ body {
   min-height: 48px;
 }
 
-@media (min-width: 840px) {
+@media (min-width: 1080px) {
+  .flight-search-form {
+    grid-template-columns: minmax(330px, 1.7fr) minmax(145px, 0.78fr) minmax(145px, 0.78fr) 108px auto;
+    align-items: stretch;
+  }
+
   .btn-search {
     width: auto;
     white-space: nowrap;
     border-radius: var(--radius-sm);
+    min-height: 66px;
+    padding-inline: 20px;
   }
 }
 
@@ -647,13 +747,21 @@ body {
   box-shadow: 0 8px 24px rgba(245, 158, 11, 0.5);
 }
 
+.flight-search-error {
+  margin-top: 10px;
+  color: #fca5a5;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: left;
+}
+
 /* Quick Search Tags */
 .quick-tags-container {
   display: flex;
   align-items: center;
   gap: 8px;
   overflow-x: auto;
-  padding: 4px 0 10px;
+  padding: 14px 0 8px;
   scrollbar-width: none;
 }
 
@@ -685,6 +793,51 @@ body {
   background: rgba(245, 158, 11, 0.15);
   border-color: rgba(245, 158, 11, 0.4);
   color: #fbbf24;
+}
+
+.affiliate-notice {
+  margin-top: 4px;
+  color: var(--text-dim);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  text-align: left;
+}
+
+@media (max-width: 639px) {
+  .search-widget-card {
+    padding: 16px;
+  }
+
+  .flight-search-topline {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 14px;
+  }
+
+  .trip-type-toggle {
+    width: 100%;
+  }
+
+  .trip-type-toggle button {
+    flex: 1;
+  }
+
+  .route-fields {
+    grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr);
+  }
+
+  .route-fields .search-field {
+    padding-inline: 8px;
+  }
+
+  .route-fields .search-field select {
+    font-size: 0.86rem;
+  }
+
+  .swap-airports {
+    width: 32px;
+    height: 32px;
+  }
 }
 
 /* Stats Ribbon */

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { PROMOTION_DEALS } from './data/deals';
-import { Deal, CategoryType, SearchFilterState, ReservationPayload } from './types';
+import { Deal, CategoryType, ReservationPayload } from './types';
 import { Navbar } from './components/Navbar';
 import { MobileDrawer } from './components/MobileDrawer';
 import { MobileBottomNav } from './components/MobileBottomNav';
@@ -15,11 +15,6 @@ export const App: React.FC = () => {
   // State
   const [deals] = useState<Deal[]>(PROMOTION_DEALS);
   const [activeCategory, setActiveCategory] = useState<CategoryType>('all');
-  const [searchFilters, setSearchFilters] = useState<SearchFilterState>({
-    destination: '',
-    theme: 'all',
-    period: 'all',
-  });
   const [likedDealIds, setLikedDealIds] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem('tp_liked_deals');
@@ -111,25 +106,9 @@ export const App: React.FC = () => {
         return false;
       }
 
-      // Theme selector in search widget
-      if (searchFilters.theme !== 'all' && deal.category !== searchFilters.theme) {
-        return false;
-      }
-
-      // Destination search query
-      if (searchFilters.destination.trim()) {
-        const q = searchFilters.destination.trim().toLowerCase();
-        const matchTitle = deal.title.toLowerCase().includes(q);
-        const matchLoc = deal.location.toLowerCase().includes(q);
-        const matchCountry = deal.country.toLowerCase().includes(q);
-        if (!matchTitle && !matchLoc && !matchCountry) {
-          return false;
-        }
-      }
-
       return true;
     });
-  }, [deals, activeCategory, searchFilters, isShowingLikedOnly, likedDealIds]);
+  }, [deals, activeCategory, isShowingLikedOnly, likedDealIds]);
 
   // Toggle Like
   const handleToggleLike = (dealId: string) => {
@@ -141,15 +120,6 @@ export const App: React.FC = () => {
     } else {
       setLikedDealIds((prev) => [...prev, dealId]);
       addToast(`'${targetDeal?.title.slice(0, 16)}...' 찜 목록에 추가되었습니다!`, 'heart');
-    }
-  };
-
-  // Search Submit
-  const handleSearchSubmit = () => {
-    setIsShowingLikedOnly(false);
-    const promoEl = document.getElementById('promotions');
-    if (promoEl) {
-      promoEl.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
@@ -181,7 +151,6 @@ export const App: React.FC = () => {
   const handleResetFilter = () => {
     setIsShowingLikedOnly(false);
     setActiveCategory('all');
-    setSearchFilters({ destination: '', theme: 'all', period: 'all' });
   };
 
   return (
@@ -217,11 +186,7 @@ export const App: React.FC = () => {
       <main>
         {/* Hero with Search Widget */}
         <HeroSection>
-          <SearchWidget
-            filters={searchFilters}
-            onFilterChange={setSearchFilters}
-            onSearchSubmit={handleSearchSubmit}
-          />
+          <SearchWidget />
         </HeroSection>
 
         {/* Deals Section */}

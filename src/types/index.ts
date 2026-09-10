@@ -35,12 +35,6 @@ export interface Deal {
   affiliatePartner?: string;
 }
 
-export interface SearchFilterState {
-  destination: string;
-  theme: string;
-  period: string;
-}
-
 export interface ReservationPayload {
   dealTitle: string;
   name: string;
