@@ -15,7 +15,7 @@
  *
  * 순서가 무중단의 핵심이다
  *   1) TXT(소유권·인증서 챌린지)부터 넣는다 — 기존 A/워커 레코드와 충돌하지 않는다
- *   2) 소유권이 확인되면 그때 기존 호스트(Cloudflare 워커 커스텀 도메인·옛 A 레코드)를 걷어내고 A 를 넣는다
+ *   2) 소유권이 확인되면 그때 기존 호스트(Cloudflare 워커 커스텀 도메인·옛 A 레코드)를 걷어내고 A/CNAME 을 넣는다
  *   걷어내기는 --takeover 가 있을 때만 한다. 없으면 무엇이 막고 있는지만 보고한다.
  *
  * 종료 코드: 0 연결 완료(HOST_ACTIVE·CERT_ACTIVE) · 2 레코드는 반영, 전파·발급 대기 중 · 1 오류
@@ -47,12 +47,37 @@ const notice = (m) => console.log(inCI ? `::notice::${m}` : `  · ${m}`);
 function serviceAccount() {
   const raw = process.env.FIREBASE_SERVICE_ACCOUNT
     || (process.env.GOOGLE_APPLICATION_CREDENTIALS && readFileSync(process.env.GOOGLE_APPLICATION_CREDENTIALS, "utf8"));
-  if (!raw) die("FIREBASE_SERVICE_ACCOUNT(또는 GOOGLE_APPLICATION_CREDENTIALS)가 없다 — `firebase init hosting:github` 가 만든 서비스계정을 쓴다");
+  if (!raw) return null;
   try { return JSON.parse(raw); } catch { die("서비스계정 JSON 을 해석하지 못했다"); }
+}
+
+let viaCli = false;
+
+/**
+ * 서비스계정이 없는 로컬 실행 — 이미 `firebase login` 된 계정을 그대로 쓴다.
+ * CLI 명령이 도는 방식과 같다: 저장된 계정을 옵션으로 넘겨 인증하고, 액세스 토큰만 받아 쓴다.
+ * 사용자 OAuth 토큰은 할당량 프로젝트를 헤더로 알려야 해서 x-goog-user-project 를 붙인다.
+ */
+async function cliToken() {
+  const { execFileSync } = await import("node:child_process");
+  const { realpathSync } = await import("node:fs");
+  const { createRequire } = await import("node:module");
+  const { dirname } = await import("node:path");
+  let lib;
+  try { lib = dirname(dirname(realpathSync(execFileSync("which", ["firebase"], { encoding: "utf8" }).trim()))); }
+  catch { die("서비스계정도 없고 firebase CLI 도 없다 — FIREBASE_SERVICE_ACCOUNT 를 주거나 firebase-tools 를 설치한다"); }
+  const req = createRequire(lib + "/");
+  const acct = req("./auth.js").getGlobalDefaultAccount();
+  if (!acct) die("firebase CLI 에 로그인된 계정이 없다 — `firebase login`");
+  await req("./requireAuth.js").requireAuth({ user: acct.user, tokens: acct.tokens });
+  viaCli = true;
+  console.log(`  인증: firebase CLI 로그인 계정 (${acct.user?.email || "?"})`);
+  return req("./apiv2.js").getAccessToken();
 }
 
 async function googleToken() {
   const sa = serviceAccount();
+  if (!sa) return inCI ? die("FIREBASE_SERVICE_ACCOUNT 가 없다 — `firebase init hosting:github` 로 등록한다") : cliToken();
   const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
   const now = Math.floor(Date.now() / 1000);
   const unsigned = `${b64({ alg: "RS256", typ: "JWT" })}.${b64({
@@ -77,7 +102,8 @@ let gtoken;
 
 async function fh(method, url, body) {
   const r = await fetch(url, {
-    method, headers: { authorization: `Bearer ${gtoken}`, "content-type": "application/json" },
+    method, headers: { authorization: `Bearer ${gtoken}`, "content-type": "application/json",
+                       ...(viaCli ? { "x-goog-user-project": PROJECT } : {}) },
     body: body ? JSON.stringify(body) : undefined,
   });
   const j = await r.json().catch(() => ({}));
@@ -123,9 +149,9 @@ function wanted(d) {
 /* -------------------------------------------------------------- Cloudflare */
 
 const CFT = process.env.CLOUDFLARE_DNS_TOKEN;
-if (!CFT) die("CLOUDFLARE_DNS_TOKEN 이 없다 — Zone:Read·DNS:Edit 권한 토큰을 시크릿으로 등록한다");
 
 async function cf(method, path, body) {
+  if (!CFT) die("CLOUDFLARE_DNS_TOKEN 이 없다 — Zone:Read·DNS:Edit 권한 토큰을 시크릿으로 등록한다 (상태만 보려면 --status)");
   const r = await fetch(`https://api.cloudflare.com/client/v4${path}`, {
     method, headers: { authorization: `Bearer ${CFT}`, "content-type": "application/json" },
     body: body ? JSON.stringify(body) : undefined,
@@ -215,6 +241,17 @@ async function takeover(zone, removes) {
 
 console.log(`\n▶ autopub_f 도메인 연결 — ${DOMAIN} → Firebase ${PROJECT}/${SITE}${DRY ? "  (dry-run)" : ""}\n`);
 gtoken = await googleToken();
+
+// --status: Cloudflare 없이 Firebase 쪽 상태와 넣어야 할 레코드만 본다. 사람이 DNS 를 손으로 넣을 때 쓴다.
+if (flag("status")) {
+  const d = await getDomain();
+  if (!d) { console.log(`  Firebase 에 ${DOMAIN} 이 등록돼 있지 않다\n`); process.exit(2); }
+  console.log(`  소유권 ${d.ownershipState} · 호스트 ${d.hostState} · 인증서 ${d.cert?.state}\n`);
+  for (const r of wanted(d)) if (r.action !== "NONE") console.log(`  ${r.action.padEnd(6)} ${r.type.padEnd(5)} ${r.name} → ${r.content}`);
+  console.log();
+  process.exit(d.hostState === "HOST_ACTIVE" && d.cert?.state === "CERT_ACTIVE" ? 0 : 2);
+}
+
 const zone = await findZone();
 console.log(`  Cloudflare 존 ${zone.name}`);
 
@@ -240,7 +277,7 @@ const blocked = removes.length > 0 || wd.list.length > 0;
 if (hostAdds.length || removes.length || wd.list.length) {
   console.log(`\n  2단계 — 호스트 전환${blocked ? ` (기존 호스트: 워커 ${wd.list.length}건 · 제거 대상 레코드 ${removes.length}건)` : ""}`);
   if (blocked && !TAKEOVER) {
-    notice(`${DOMAIN} 을 기존 호스트가 쥐고 있어 A 레코드 전환을 멈췄다. 확인 후 --takeover 로 다시 실행한다.`);
+    notice(`${DOMAIN} 을 기존 호스트가 쥐고 있어 호스트 레코드(A/CNAME) 전환을 멈췄다. 확인 후 --takeover 로 다시 실행한다.`);
     process.exit(2);
   }
   if (blocked) {
