@@ -32,10 +32,3 @@ export interface ReservationPayload {
   contact: string;
   notes: string;
 }
-
-export interface CliLogEntry {
-  id: string;
-  text: string;
-  type: 'info' | 'success' | 'cmd' | 'dim';
-  time: string;
-}

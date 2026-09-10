@@ -35,7 +35,6 @@ export const Footer: React.FC = () => {
           <a href="https://console.firebase.google.com/project/travelpromotion/overview" target="_blank" rel="noopener noreferrer">
             Firebase Console (travelpromotion) ↗
           </a>
-          <a href="#cloud-status">Anycast CDN 엣지 상태</a>
         </div>
       </div>
     </footer>

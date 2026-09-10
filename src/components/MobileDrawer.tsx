@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Plane, Flame, MapPin, Server, Bell, Heart } from 'lucide-react';
+import { X, Plane, Flame, MapPin, Bell, Heart } from 'lucide-react';
 
 interface MobileDrawerProps {
   isOpen: boolean;
@@ -58,14 +58,6 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
             >
               <MapPin size={18} color="#06b6d4" />
               <span>추천 여행지 검색</span>
-            </a>
-            <a
-              href="#cloud-status"
-              className="drawer-nav-item"
-              onClick={onClose}
-            >
-              <Server size={18} color="#10b981" />
-              <span>Firebase 인프라 상태</span>
             </a>
             <button
               className="drawer-nav-item"

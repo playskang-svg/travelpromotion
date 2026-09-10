@@ -24,15 +24,11 @@ export const Navbar: React.FC<NavbarProps> = ({
           <span className="logo-title">
             Travel<span className="highlight">Promotion</span>
           </span>
-          <span className="badge-live-cloud" id="cloud-badge" title="Google Firebase Hosting Global Edge">
-            <span className="ping-indicator"></span> Firebase Live
-          </span>
         </a>
 
         <nav className="nav-links">
           <a href="#promotions" className="nav-item">한정 특가 핫딜</a>
           <a href="#destinations" className="nav-item">인기 여행지</a>
-          <a href="#cloud-status" className="nav-item">클라우드 인프라</a>
         </nav>
 
         <div className="nav-actions">
