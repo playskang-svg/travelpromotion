@@ -1,13 +1,15 @@
 import React from 'react';
 import {
   ArrowRight,
+  BedDouble,
+  BookOpen,
   CalendarDays,
-  ChevronRight,
   FolderTree,
   Globe2,
   MapPin,
   Plane,
   TicketPercent,
+  Tickets,
 } from 'lucide-react';
 import {
   SORTED_TRAVEL_DIRECTORIES,
@@ -25,6 +27,37 @@ const formatUpdatedAt = (date: string) => {
   }).format(parsed);
 };
 
+const INFORMATION_CATEGORIES = [
+  {
+    title: '항공권 할인',
+    description: '특가 항공권, 저렴한 예약 시점과 노선별 검색 정보를 모읍니다.',
+    keywords: '항공권 특가 · 가격 비교',
+    href: '/japan/#search-widget',
+    icon: Plane,
+  },
+  {
+    title: '숙소 할인',
+    description: '호텔 특가, 숙박 쿠폰과 여행지별 위치 좋은 숙소를 정리합니다.',
+    keywords: '호텔 특가 · 숙박 쿠폰',
+    href: '/japan/#promotions',
+    icon: BedDouble,
+  },
+  {
+    title: '투어·입장권',
+    description: '현지 투어, 테마파크 입장권과 교통패스를 지역별로 모읍니다.',
+    keywords: '현지 투어 · 입장권 · 패스',
+    href: '/japan/#promotions',
+    icon: Tickets,
+  },
+  {
+    title: '여행 준비정보',
+    description: '준비물, eSIM·유심, 여행자보험과 환전 정보를 묶어 안내합니다.',
+    keywords: '준비물 · 유심 · 보험 · 환전',
+    href: '#latest-directory-heading',
+    icon: BookOpen,
+  },
+] as const;
+
 export const DirectoryHubPage: React.FC = () => {
   const countryCount = SORTED_TRAVEL_DIRECTORIES.filter((item) => item.level === 'country').length;
   const cityCount = SORTED_TRAVEL_DIRECTORIES.filter((item) => item.level === 'city').length;
@@ -37,13 +70,22 @@ export const DirectoryHubPage: React.FC = () => {
       </div>
 
       <header className="navbar directory-navbar">
-        <div className="container nav-inner">
-          <a href="/" className="brand-logo" aria-label="TravelPromotion 홈">
+        <div className="container nav-inner directory-nav-inner">
+          <a href="/" className="brand-logo" aria-label="여행할인백과 홈">
             <Plane className="logo-compass-icon" size={24} />
-            <span className="logo-title">
-              Travel<span className="highlight">Promotion</span>
+            <span className="logo-title brand-korean">
+              여행<span className="highlight">할인백과</span>
             </span>
           </a>
+
+          <nav className="directory-main-nav" aria-label="여행할인백과 주요 메뉴">
+            <a href="#latest-directory-heading">여행지</a>
+            <a href="/japan/#search-widget">항공권</a>
+            <a href="/japan/#promotions">숙소</a>
+            <a href="/japan/#promotions">투어·입장권</a>
+            <a href="#travel-information">여행정보</a>
+          </nav>
+
           <a
             href={RELATED_SITES.travelCoupon}
             className="directory-coupon-link"
@@ -60,8 +102,8 @@ export const DirectoryHubPage: React.FC = () => {
         <section className="directory-hero">
           <div className="container directory-hero-grid">
             <div className="directory-hero-copy">
-              <span className="directory-eyebrow"><Globe2 size={16} /> TRAVEL DIRECTORY</span>
-              <h1>나라와 도시별로 찾는<br /><span className="text-gradient">여행 특가 디렉터리</span></h1>
+              <span className="directory-eyebrow"><Globe2 size={16} /> 여행 할인 정보 모음</span>
+              <h1>나라와 도시별로 찾는<br /><span className="text-gradient">여행할인백과</span></h1>
               <p>
                 새로 등록된 국가와 도시 여행 페이지를 한곳에 모았습니다.
                 원하는 지역을 고르면 숙소·입장권과 항공권 검색을 이어서 볼 수 있습니다.
@@ -71,7 +113,7 @@ export const DirectoryHubPage: React.FC = () => {
             <aside className="directory-summary" aria-label="등록된 여행 디렉터리 현황">
               <div>
                 <strong>{SORTED_TRAVEL_DIRECTORIES.length}</strong>
-                <span>전체 디렉터리</span>
+                <span>전체 카테고리</span>
               </div>
               <div>
                 <strong>{countryCount}</strong>
@@ -82,6 +124,33 @@ export const DirectoryHubPage: React.FC = () => {
                 <span>도시</span>
               </div>
             </aside>
+          </div>
+        </section>
+
+        <section className="information-category-section" id="travel-information" aria-labelledby="information-category-heading">
+          <div className="container">
+            <div className="directory-section-heading information-category-heading">
+              <div>
+                <span className="directory-section-kicker">검색 수요 기반 정보 분류</span>
+                <h2 id="information-category-heading">여행 할인 정보를 주제별로 찾기</h2>
+              </div>
+              <p>항공권부터 숙소, 현지 티켓과 출발 전 준비정보까지 한 흐름으로 묶었습니다.</p>
+            </div>
+
+            <div className="information-category-grid">
+              {INFORMATION_CATEGORIES.map((category) => {
+                const Icon = category.icon;
+                return (
+                  <a className="information-category-card" href={category.href} key={category.title}>
+                    <span className="information-category-icon"><Icon size={22} /></span>
+                    <span className="information-category-keywords">{category.keywords}</span>
+                    <strong>{category.title}</strong>
+                    <p>{category.description}</p>
+                    <span className="information-category-link">관련 정보 보기 <ArrowRight size={16} /></span>
+                  </a>
+                );
+              })}
+            </div>
           </div>
         </section>
 
@@ -139,14 +208,6 @@ export const DirectoryHubPage: React.FC = () => {
                 );
               })}
             </div>
-
-            <div className="directory-guide">
-              <div className="directory-guide-icon"><FolderTree size={24} /></div>
-              <div>
-                <strong>국가 아래에 도시가 이어지는 구조입니다</strong>
-                <p>예: 일본 <ChevronRight size={14} /> 후쿠오카는 <code>/japan/fukuoka/</code>로 연결됩니다.</p>
-              </div>
-            </div>
           </div>
         </section>
       </main>
@@ -155,10 +216,10 @@ export const DirectoryHubPage: React.FC = () => {
         <div className="container">
           <a href="/" className="brand-logo">
             <Plane className="logo-compass-icon" size={19} />
-            <span className="logo-title">Travel<span className="highlight">Promotion</span></span>
+            <span className="logo-title brand-korean">여행<span className="highlight">할인백과</span></span>
           </a>
           <p>국가와 도시별 여행 정보, 특가 상품, 항공권 검색을 연결합니다.</p>
-          <span>© 2026 Travel Promotion. All Rights Reserved.</span>
+          <span>© 2026 여행할인백과. All Rights Reserved.</span>
         </div>
       </footer>
     </div>

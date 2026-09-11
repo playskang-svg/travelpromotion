@@ -21,7 +21,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ children, deals }) => 
       <div className="hero-bg-wrapper">
         <img
           src="/assets/hero-travel.jpg"
-          alt="Travel Destination Scenery"
+          alt="일본 여행지 풍경"
           className="hero-bg-img"
         />
         <div className="hero-gradient-overlay"></div>

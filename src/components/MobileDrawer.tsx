@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Plane, Flame, MapPin, Bell, Heart, TicketPercent, Globe2 } from 'lucide-react';
+import { X, Plane, Flame, MapPin, Bell, Heart, TicketPercent, Globe2, BookOpen } from 'lucide-react';
 import { RELATED_SITES } from '../data/sites';
 
 interface MobileDrawerProps {
@@ -31,8 +31,8 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
           <div className="drawer-header">
             <div className="brand-logo">
               <Plane className="logo-compass-icon" size={20} />
-              <span className="logo-title">
-                Travel<span className="highlight">Promotion</span>
+              <span className="logo-title brand-korean">
+                여행<span className="highlight">할인백과</span>
               </span>
             </div>
             <button
@@ -48,7 +48,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
           <div className="drawer-nav">
             <a href="/" className="drawer-nav-item">
               <Globe2 size={18} color="#34d399" />
-              <span>전체 여행 디렉터리</span>
+              <span>여행지</span>
             </a>
             <a
               href="#promotions"
@@ -56,7 +56,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
               onClick={onClose}
             >
               <Flame size={18} color="#f59e0b" />
-              <span>여행 특가 모음</span>
+              <span>숙소·입장권</span>
             </a>
             <a
               href="#search-widget"
@@ -64,7 +64,11 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
               onClick={onClose}
             >
               <MapPin size={18} color="#06b6d4" />
-              <span>항공권 검색</span>
+              <span>항공권</span>
+            </a>
+            <a href="/#travel-information" className="drawer-nav-item">
+              <BookOpen size={18} color="#38bdf8" />
+              <span>여행정보</span>
             </a>
             <a
               href={RELATED_SITES.travelCoupon}

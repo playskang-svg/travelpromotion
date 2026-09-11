@@ -157,9 +157,9 @@ export const JapanPage: React.FC = () => {
         }}
       />
 
-      <nav className="directory-breadcrumb" aria-label="여행 디렉터리 경로">
+      <nav className="directory-breadcrumb" aria-label="여행할인백과 현재 위치">
         <div className="container">
-          <a href="/"><Globe2 size={15} /> 전체 여행</a>
+          <a href="/"><Globe2 size={15} /> 여행할인백과</a>
           <ChevronRight size={14} aria-hidden="true" />
           <span aria-current="page">일본</span>
         </div>
