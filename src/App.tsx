@@ -1,209 +1,66 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import { PROMOTION_DEALS } from './data/deals';
-import { Deal, CategoryType, ReservationPayload } from './types';
-import { Navbar } from './components/Navbar';
-import { MobileDrawer } from './components/MobileDrawer';
-import { MobileBottomNav } from './components/MobileBottomNav';
-import { HeroSection } from './components/HeroSection';
-import { SearchWidget } from './components/SearchWidget';
-import { DealsSection } from './components/DealsSection';
-import { ReservationModal } from './components/ReservationModal';
-import { Footer } from './components/Footer';
-import { Toast, ToastMessage } from './components/Toast';
+import React, { useEffect } from 'react';
+import { ArrowLeft, MapPinned } from 'lucide-react';
+import { DirectoryHubPage } from './pages/DirectoryHubPage';
+import { JapanPage } from './pages/JapanPage';
 
-export const App: React.FC = () => {
-  // State
-  const [deals] = useState<Deal[]>(PROMOTION_DEALS);
-  const [activeCategory, setActiveCategory] = useState<CategoryType>('all');
-  const [likedDealIds, setLikedDealIds] = useState<string[]>(() => {
-    try {
-      const saved = localStorage.getItem('tp_liked_deals');
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
-  const [isShowingLikedOnly, setIsShowingLikedOnly] = useState(false);
-  const [modalState, setModalState] = useState<{ isOpen: boolean; dealTitle: string }>({
-    isOpen: false,
-    dealTitle: '',
-  });
-  const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
-  const [toasts, setToasts] = useState<ToastMessage[]>([]);
-  const [activeNavSection, setActiveNavSection] = useState('hero');
+const normalizePath = (path: string) => {
+  if (path === '/') return path;
+  return path.replace(/\/+$/, '');
+};
 
-  // Persist likes
+const PAGE_META = {
+  '/': {
+    title: 'TravelPromotion | 국가·도시별 여행 특가 디렉터리',
+    description: '새로 등록된 국가와 도시별 여행 특가, 숙소·입장권, 항공권 검색 페이지를 최신 순으로 확인하세요.',
+    canonicalPath: '/',
+  },
+  '/japan': {
+    title: '일본 여행 특가 | TravelPromotion',
+    description: '도쿄·오사카·후쿠오카 숙소와 입장권을 살펴보고 트립닷컴 항공권을 바로 검색하는 일본 여행 페이지.',
+    canonicalPath: '/japan/',
+  },
+} as const;
+
+const useRouteMetadata = (path: string) => {
   useEffect(() => {
-    try {
-      localStorage.setItem('tp_liked_deals', JSON.stringify(likedDealIds));
-    } catch (e) {
-      // ignore
-    }
-  }, [likedDealIds]);
-
-  // Add Toast helper
-  const addToast = useCallback((text: string, type: ToastMessage['type'] = 'info') => {
-    const id = Date.now().toString() + Math.random().toString().slice(2, 6);
-    setToasts((prev) => [...prev, { id, text, type }]);
-    setTimeout(() => {
-      setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 2800);
-  }, []);
-
-  // Scroll section spy for mobile nav
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY;
-      const promotions = document.getElementById('promotions');
-
-      if (promotions && scrollY >= promotions.offsetTop - 300) {
-        setActiveNavSection('promotions');
-      } else {
-        setActiveNavSection('hero');
-      }
+    const meta = PAGE_META[path as keyof typeof PAGE_META] ?? {
+      title: '페이지를 찾을 수 없습니다 | TravelPromotion',
+      description: 'TravelPromotion 여행 특가 디렉터리에서 원하는 국가와 도시를 찾아보세요.',
+      canonicalPath: path,
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    document.title = meta.title;
+    document.querySelector<HTMLMetaElement>('meta[name="description"]')?.setAttribute('content', meta.description);
+    document.querySelector<HTMLMetaElement>('meta[property="og:title"]')?.setAttribute('content', meta.title);
+    document.querySelector<HTMLMetaElement>('meta[property="og:description"]')?.setAttribute('content', meta.description);
 
-  // Filter deals
-  const filteredDeals = useMemo(() => {
-    return deals.filter((deal) => {
-      // If in Liked Only mode
-      if (isShowingLikedOnly) {
-        return likedDealIds.includes(deal.id);
-      }
-
-      // Category tab
-      if (activeCategory !== 'all' && deal.category !== activeCategory) {
-        return false;
-      }
-
-      return true;
-    });
-  }, [deals, activeCategory, isShowingLikedOnly, likedDealIds]);
-
-  // Toggle Like
-  const handleToggleLike = (dealId: string) => {
-    const isAlreadyLiked = likedDealIds.includes(dealId);
-    const targetDeal = deals.find((d) => d.id === dealId);
-    if (isAlreadyLiked) {
-      setLikedDealIds((prev) => prev.filter((id) => id !== dealId));
-      addToast(`찜 목록에서 삭제되었습니다.`, 'heart');
-    } else {
-      setLikedDealIds((prev) => [...prev, dealId]);
-      addToast(`'${targetDeal?.title.slice(0, 16)}...' 찜 목록에 추가되었습니다!`, 'heart');
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
     }
-  };
+    canonical.href = new URL(meta.canonicalPath, window.location.origin).href;
+  }, [path]);
+};
 
-  // Navigation for mobile bottom nav
-  const handleMobileNavigate = (targetId: string) => {
-    setIsShowingLikedOnly(false);
-    if (targetId === 'hero') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else if (targetId === 'search') {
-      const searchWidget = document.getElementById('search-widget');
-      if (searchWidget) {
-        searchWidget.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        const input = document.getElementById('flight-origin');
-        input?.focus();
-      }
-    } else {
-      const target = document.getElementById(targetId);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-  };
+const NotFoundPage: React.FC = () => (
+  <main className="not-found-page">
+    <div className="not-found-card">
+      <MapPinned size={38} />
+      <span>404 · DIRECTORY NOT FOUND</span>
+      <h1>아직 등록되지 않은 여행지입니다.</h1>
+      <p>국가와 도시별 최신 여행 페이지는 전체 디렉터리에서 확인할 수 있습니다.</p>
+      <a href="/"><ArrowLeft size={17} /> 전체 디렉터리로 돌아가기</a>
+    </div>
+  </main>
+);
 
-  // Reservation Submit
-  const handleReservationSubmit = (payload: ReservationPayload) => {
-    addToast(`'${payload.name}' 님의 바우처 신청이 성공적으로 접수되었습니다!`, 'success');
-  };
+export const App: React.FC = () => {
+  const path = normalizePath(window.location.pathname);
+  useRouteMetadata(path);
 
-  const handleResetFilter = () => {
-    setIsShowingLikedOnly(false);
-    setActiveCategory('all');
-  };
-
-  return (
-    <>
-      {/* Ambient background glows */}
-      <div className="ambient-layer" aria-hidden="true">
-        <div className="ambient-glow glow-top-left"></div>
-        <div className="ambient-glow glow-center-right"></div>
-      </div>
-
-      {/* Top Navbar */}
-      <Navbar
-        dealCount={deals.length}
-        onOpenSubscribe={() => setModalState({ isOpen: true, dealTitle: '얼리버드 프로모션 정기 구독' })}
-        onOpenMobileMenu={() => setIsMobileDrawerOpen(true)}
-      />
-
-      {/* Mobile Drawer */}
-      <MobileDrawer
-        isOpen={isMobileDrawerOpen}
-        onClose={() => setIsMobileDrawerOpen(false)}
-        onOpenSubscribe={() => setModalState({ isOpen: true, dealTitle: '얼리버드 프로모션 정기 구독' })}
-        likedCount={likedDealIds.length}
-        dealCount={deals.length}
-        onScrollToLikes={() => {
-          setIsShowingLikedOnly(true);
-          const el = document.getElementById('promotions');
-          el?.scrollIntoView({ behavior: 'smooth' });
-        }}
-      />
-
-      <main>
-        {/* Hero with Search Widget */}
-        <HeroSection deals={deals}>
-          <SearchWidget />
-        </HeroSection>
-
-        {/* Deals Section */}
-        <DealsSection
-          deals={filteredDeals}
-          activeCategory={activeCategory}
-          onCategoryChange={(cat) => {
-            setIsShowingLikedOnly(false);
-            setActiveCategory(cat);
-          }}
-          likedDealIds={likedDealIds}
-          onToggleLike={handleToggleLike}
-          onReserve={(deal) => setModalState({ isOpen: true, dealTitle: deal.title })}
-          isShowingLikedOnly={isShowingLikedOnly}
-          onResetFilter={handleResetFilter}
-        />
-      </main>
-
-      {/* Footer */}
-      <Footer deals={deals} />
-
-      {/* Mobile Bottom Navigation */}
-      <MobileBottomNav
-        likedCount={likedDealIds.length}
-        activeSection={activeNavSection}
-        onNavigate={handleMobileNavigate}
-        onFilterLiked={() => {
-          setIsShowingLikedOnly(!isShowingLikedOnly);
-          const el = document.getElementById('promotions');
-          el?.scrollIntoView({ behavior: 'smooth' });
-        }}
-        isShowingLikedOnly={isShowingLikedOnly}
-      />
-
-      {/* Reservation & Subscribe Modal / Bottom Sheet */}
-      <ReservationModal
-        isOpen={modalState.isOpen}
-        dealTitle={modalState.dealTitle}
-        onClose={() => setModalState({ isOpen: false, dealTitle: '' })}
-        onSubmit={handleReservationSubmit}
-      />
-
-      {/* Toast notifications */}
-      <Toast toasts={toasts} />
-    </>
-  );
+  if (path === '/') return <DirectoryHubPage />;
+  if (path === '/japan') return <JapanPage />;
+  return <NotFoundPage />;
 };

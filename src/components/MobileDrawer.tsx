@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Plane, Flame, MapPin, Bell, Heart, TicketPercent } from 'lucide-react';
+import { X, Plane, Flame, MapPin, Bell, Heart, TicketPercent, Globe2 } from 'lucide-react';
 import { RELATED_SITES } from '../data/sites';
 
 interface MobileDrawerProps {
@@ -46,6 +46,10 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
           </div>
 
           <div className="drawer-nav">
+            <a href="/" className="drawer-nav-item">
+              <Globe2 size={18} color="#34d399" />
+              <span>전체 여행 디렉터리</span>
+            </a>
             <a
               href="#promotions"
               className="drawer-nav-item"
