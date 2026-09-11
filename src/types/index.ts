@@ -41,3 +41,22 @@ export interface ReservationPayload {
   contact: string;
   notes: string;
 }
+
+export type DirectoryLevel = 'country' | 'city';
+
+export interface TravelDirectory {
+  /** 콘텐츠와 경로가 바뀌어도 유지하는 내부 식별자 */
+  id: string;
+  /** 공개 URL. 국가 아래에 도시를 두는 계층을 그대로 반영한다 */
+  path: string;
+  level: DirectoryLevel;
+  parentId?: string;
+  name: string;
+  eyebrow: string;
+  title: string;
+  summary: string;
+  destinations: string[];
+  image: string;
+  updatedAt: string;
+  dealIds: string[];
+}

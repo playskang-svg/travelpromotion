@@ -15,12 +15,12 @@ export const Footer: React.FC<FooterProps> = ({ deals }) => {
     <footer className="footer-site">
       <div className="container footer-grid">
         <div className="footer-col-brand">
-          <div className="brand-logo" style={{ marginBottom: 8 }}>
+          <a href="/" className="brand-logo" style={{ marginBottom: 8 }}>
             <Plane className="logo-compass-icon" size={20} />
             <span className="logo-title">
               Travel<span className="highlight">Promotion</span>
             </span>
-          </div>
+          </a>
           <p className="footer-brand-desc">
             일본 인기 여행지의 숙소·입장권과 항공권 검색을 한곳에 모은 여행 특가 안내 페이지입니다.
           </p>

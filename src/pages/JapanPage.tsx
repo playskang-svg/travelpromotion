@@ -1,0 +1,218 @@
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import { ChevronRight, Globe2 } from 'lucide-react';
+import { PROMOTION_DEALS } from '../data/deals';
+import { Deal, CategoryType, ReservationPayload } from '../types';
+import { Navbar } from '../components/Navbar';
+import { MobileDrawer } from '../components/MobileDrawer';
+import { MobileBottomNav } from '../components/MobileBottomNav';
+import { HeroSection } from '../components/HeroSection';
+import { SearchWidget } from '../components/SearchWidget';
+import { DealsSection } from '../components/DealsSection';
+import { ReservationModal } from '../components/ReservationModal';
+import { Footer } from '../components/Footer';
+import { Toast, ToastMessage } from '../components/Toast';
+
+export const JapanPage: React.FC = () => {
+  // State
+  const [deals] = useState<Deal[]>(PROMOTION_DEALS);
+  const [activeCategory, setActiveCategory] = useState<CategoryType>('all');
+  const [likedDealIds, setLikedDealIds] = useState<string[]>(() => {
+    try {
+      const saved = localStorage.getItem('tp_liked_deals');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [isShowingLikedOnly, setIsShowingLikedOnly] = useState(false);
+  const [modalState, setModalState] = useState<{ isOpen: boolean; dealTitle: string }>({
+    isOpen: false,
+    dealTitle: '',
+  });
+  const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
+  const [toasts, setToasts] = useState<ToastMessage[]>([]);
+  const [activeNavSection, setActiveNavSection] = useState('hero');
+
+  // Persist likes
+  useEffect(() => {
+    try {
+      localStorage.setItem('tp_liked_deals', JSON.stringify(likedDealIds));
+    } catch (e) {
+      // ignore
+    }
+  }, [likedDealIds]);
+
+  // Add Toast helper
+  const addToast = useCallback((text: string, type: ToastMessage['type'] = 'info') => {
+    const id = Date.now().toString() + Math.random().toString().slice(2, 6);
+    setToasts((prev) => [...prev, { id, text, type }]);
+    setTimeout(() => {
+      setToasts((prev) => prev.filter((t) => t.id !== id));
+    }, 2800);
+  }, []);
+
+  // Scroll section spy for mobile nav
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      const promotions = document.getElementById('promotions');
+
+      if (promotions && scrollY >= promotions.offsetTop - 300) {
+        setActiveNavSection('promotions');
+      } else {
+        setActiveNavSection('hero');
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Filter deals
+  const filteredDeals = useMemo(() => {
+    return deals.filter((deal) => {
+      // If in Liked Only mode
+      if (isShowingLikedOnly) {
+        return likedDealIds.includes(deal.id);
+      }
+
+      // Category tab
+      if (activeCategory !== 'all' && deal.category !== activeCategory) {
+        return false;
+      }
+
+      return true;
+    });
+  }, [deals, activeCategory, isShowingLikedOnly, likedDealIds]);
+
+  // Toggle Like
+  const handleToggleLike = (dealId: string) => {
+    const isAlreadyLiked = likedDealIds.includes(dealId);
+    const targetDeal = deals.find((d) => d.id === dealId);
+    if (isAlreadyLiked) {
+      setLikedDealIds((prev) => prev.filter((id) => id !== dealId));
+      addToast(`찜 목록에서 삭제되었습니다.`, 'heart');
+    } else {
+      setLikedDealIds((prev) => [...prev, dealId]);
+      addToast(`'${targetDeal?.title.slice(0, 16)}...' 찜 목록에 추가되었습니다!`, 'heart');
+    }
+  };
+
+  // Navigation for mobile bottom nav
+  const handleMobileNavigate = (targetId: string) => {
+    setIsShowingLikedOnly(false);
+    if (targetId === 'hero') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (targetId === 'search') {
+      const searchWidget = document.getElementById('search-widget');
+      if (searchWidget) {
+        searchWidget.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const input = document.getElementById('flight-origin');
+        input?.focus();
+      }
+    } else {
+      const target = document.getElementById(targetId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  };
+
+  // Reservation Submit
+  const handleReservationSubmit = (payload: ReservationPayload) => {
+    addToast(`'${payload.name}' 님의 바우처 신청이 성공적으로 접수되었습니다!`, 'success');
+  };
+
+  const handleResetFilter = () => {
+    setIsShowingLikedOnly(false);
+    setActiveCategory('all');
+  };
+
+  return (
+    <>
+      {/* Ambient background glows */}
+      <div className="ambient-layer" aria-hidden="true">
+        <div className="ambient-glow glow-top-left"></div>
+        <div className="ambient-glow glow-center-right"></div>
+      </div>
+
+      {/* Top Navbar */}
+      <Navbar
+        dealCount={deals.length}
+        onOpenSubscribe={() => setModalState({ isOpen: true, dealTitle: '얼리버드 프로모션 정기 구독' })}
+        onOpenMobileMenu={() => setIsMobileDrawerOpen(true)}
+      />
+
+      {/* Mobile Drawer */}
+      <MobileDrawer
+        isOpen={isMobileDrawerOpen}
+        onClose={() => setIsMobileDrawerOpen(false)}
+        onOpenSubscribe={() => setModalState({ isOpen: true, dealTitle: '얼리버드 프로모션 정기 구독' })}
+        likedCount={likedDealIds.length}
+        dealCount={deals.length}
+        onScrollToLikes={() => {
+          setIsShowingLikedOnly(true);
+          const el = document.getElementById('promotions');
+          el?.scrollIntoView({ behavior: 'smooth' });
+        }}
+      />
+
+      <nav className="directory-breadcrumb" aria-label="여행 디렉터리 경로">
+        <div className="container">
+          <a href="/"><Globe2 size={15} /> 전체 여행</a>
+          <ChevronRight size={14} aria-hidden="true" />
+          <span aria-current="page">일본</span>
+        </div>
+      </nav>
+
+      <main>
+        {/* Hero with Search Widget */}
+        <HeroSection deals={deals}>
+          <SearchWidget />
+        </HeroSection>
+
+        {/* Deals Section */}
+        <DealsSection
+          deals={filteredDeals}
+          activeCategory={activeCategory}
+          onCategoryChange={(cat) => {
+            setIsShowingLikedOnly(false);
+            setActiveCategory(cat);
+          }}
+          likedDealIds={likedDealIds}
+          onToggleLike={handleToggleLike}
+          onReserve={(deal) => setModalState({ isOpen: true, dealTitle: deal.title })}
+          isShowingLikedOnly={isShowingLikedOnly}
+          onResetFilter={handleResetFilter}
+        />
+      </main>
+
+      {/* Footer */}
+      <Footer deals={deals} />
+
+      {/* Mobile Bottom Navigation */}
+      <MobileBottomNav
+        likedCount={likedDealIds.length}
+        activeSection={activeNavSection}
+        onNavigate={handleMobileNavigate}
+        onFilterLiked={() => {
+          setIsShowingLikedOnly(!isShowingLikedOnly);
+          const el = document.getElementById('promotions');
+          el?.scrollIntoView({ behavior: 'smooth' });
+        }}
+        isShowingLikedOnly={isShowingLikedOnly}
+      />
+
+      {/* Reservation & Subscribe Modal / Bottom Sheet */}
+      <ReservationModal
+        isOpen={modalState.isOpen}
+        dealTitle={modalState.dealTitle}
+        onClose={() => setModalState({ isOpen: false, dealTitle: '' })}
+        onSubmit={handleReservationSubmit}
+      />
+
+      {/* Toast notifications */}
+      <Toast toasts={toasts} />
+    </>
+  );
+};
