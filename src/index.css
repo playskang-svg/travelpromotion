@@ -705,7 +705,7 @@ body {
 }
 
 .traveler-field {
-  min-width: 108px;
+  min-width: 0;
 }
 
 .btn-search {
@@ -729,16 +729,40 @@ body {
 
 @media (min-width: 1080px) {
   .flight-search-form {
-    grid-template-columns: minmax(330px, 1.7fr) minmax(145px, 0.78fr) minmax(145px, 0.78fr) 108px auto;
+    gap: 8px;
+  }
+
+  .flight-search-form-roundtrip {
+    grid-template-columns:
+      minmax(0, 250px)
+      minmax(0, 145px)
+      minmax(0, 145px)
+      minmax(0, 74px)
+      minmax(156px, 1fr);
+    align-items: stretch;
+  }
+
+  .flight-search-form-oneway {
+    grid-template-columns:
+      minmax(0, 2fr)
+      minmax(0, 1fr)
+      minmax(78px, 0.55fr)
+      minmax(156px, 1fr);
     align-items: stretch;
   }
 
   .btn-search {
     width: auto;
+    min-width: 0;
     white-space: nowrap;
     border-radius: var(--radius-sm);
     min-height: 66px;
-    padding-inline: 20px;
+    padding-inline: 14px;
+    font-size: 0.9rem;
+  }
+
+  .search-field {
+    padding-inline: 10px;
   }
 }
 

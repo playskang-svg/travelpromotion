@@ -11,8 +11,8 @@ import {
 import { buildTripComFlightUrl, FlightTripType } from '../data/tripcom';
 
 const AIRPORTS = [
-  { code: 'SEL', label: '서울 (인천·김포)' },
-  { code: 'PUS', label: '부산 (김해)' },
+  { code: 'SEL', label: '서울' },
+  { code: 'PUS', label: '부산' },
   { code: 'CJU', label: '제주' },
   { code: 'TAE', label: '대구' },
   { code: 'CJJ', label: '청주' },
@@ -121,7 +121,7 @@ export const SearchWidget: React.FC = () => {
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="flight-search-form">
+      <form onSubmit={handleSubmit} className={`flight-search-form flight-search-form-${tripType}`}>
         <div className="route-fields">
           <div className="search-field">
             <label htmlFor="flight-origin">
@@ -193,7 +193,7 @@ export const SearchWidget: React.FC = () => {
 
         <button type="submit" className="btn-search" id="btn-search-trigger">
           <Search size={17} />
-          <span>트립닷컴 항공권 검색</span>
+          <span>항공권 검색</span>
           <ExternalLink size={15} />
         </button>
       </form>
