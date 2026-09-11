@@ -1,27 +1,123 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>여행할인백과 | 국가·도시별 여행 할인 정보</title>
-    <meta name="description" content="새로 등록된 국가와 도시별 여행 특가, 숙소·입장권, 항공권 검색 페이지를 최신 순으로 확인하세요." />
+    <meta name="description" content="국가와 도시별 항공권 특가, 숙소 할인, 투어·입장권, 여행 준비정보와 할인쿠폰을 최신 순으로 확인하세요." />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+    <meta name="googlebot" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
     <meta name="theme-color" content="#060912" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="canonical" href="https://travelpromotion.tipspedia.kr/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="여행할인백과 AI 안내" />
+    <link rel="alternate" type="application/rss+xml" href="/rss.xml" title="여행할인백과 최신 여행 정보" />
 
-    <!-- Open Graph -->
-    <meta property="og:title" content="여행할인백과 | 국가·도시별 여행 할인 정보" />
-    <meta property="og:description" content="새로 등록된 국가와 도시별 여행 페이지를 최신 순으로 확인하세요." />
-    <meta property="og:image" content="/assets/hero-travel.jpg" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content="여행할인백과" />
+    <meta property="og:title" content="여행할인백과 | 국가·도시별 여행 할인 정보" />
+    <meta property="og:description" content="항공권, 숙소, 투어·입장권과 할인쿠폰을 국가와 도시별로 확인하세요." />
+    <meta property="og:url" content="https://travelpromotion.tipspedia.kr/" />
+    <meta property="og:image" content="https://travelpromotion.tipspedia.kr/assets/hero-travel.jpg" />
+    <meta property="og:image:alt" content="여행할인백과 여행 정보" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="여행할인백과 | 국가·도시별 여행 할인 정보" />
+    <meta name="twitter:description" content="항공권, 숙소, 투어·입장권과 할인쿠폰을 국가와 도시별로 확인하세요." />
+    <meta name="twitter:image" content="https://travelpromotion.tipspedia.kr/assets/hero-travel.jpg" />
 
-    <!-- Google Fonts -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://travelpromotion.tipspedia.kr/#website",
+            "url": "https://travelpromotion.tipspedia.kr/",
+            "name": "여행할인백과",
+            "description": "국가와 도시별 여행 할인 정보 모음",
+            "inLanguage": "ko-KR",
+            "publisher": { "@id": "https://travelpromotion.tipspedia.kr/#organization" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://travelpromotion.tipspedia.kr/#organization",
+            "name": "여행할인백과",
+            "url": "https://travelpromotion.tipspedia.kr/"
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://travelpromotion.tipspedia.kr/#webpage",
+            "url": "https://travelpromotion.tipspedia.kr/",
+            "name": "여행할인백과 | 국가·도시별 여행 할인 정보",
+            "description": "국가와 도시별 항공권 특가, 숙소 할인, 투어·입장권, 여행 준비정보와 할인쿠폰을 최신 순으로 확인하세요.",
+            "isPartOf": { "@id": "https://travelpromotion.tipspedia.kr/#website" },
+            "about": ["항공권 할인", "숙소 할인", "투어와 입장권", "여행 준비정보", "할인쿠폰"],
+            "inLanguage": "ko-KR",
+            "dateModified": "2026-09-11"
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://travelpromotion.tipspedia.kr/#destination-list",
+            "name": "최신 여행 카테고리",
+            "numberOfItems": 1,
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "일본 여행 특가",
+                "url": "https://travelpromotion.tipspedia.kr/japan/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://travelpromotion.tipspedia.kr/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "여행할인백과에서는 어떤 정보를 볼 수 있나요?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "국가와 도시별 여행 페이지에서 항공권 검색, 숙소, 투어·입장권, 할인쿠폰과 출발 전 준비정보를 한 흐름으로 확인할 수 있습니다. 현재는 일본의 도쿄·오사카·후쿠오카 정보를 제공하며 지역을 순차적으로 추가합니다."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "표시된 여행 상품 가격은 어디에서 확인하나요?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "항공권과 숙소·입장권 가격은 날짜, 인원, 재고에 따라 바뀝니다. 여행할인백과는 확인된 예약 페이지를 연결하며, 최종 가격과 취소·환불 조건은 연결된 판매처에서 확인해야 합니다."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "제휴 링크를 통해 예약하면 가격이 달라지나요?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "일부 링크는 제휴 링크이며 예약이 이루어지면 여행할인백과가 수수료를 받을 수 있습니다. 이용자가 결제하는 가격에는 별도의 수수료가 추가되지 않으며, 실제 결제 조건은 판매처 화면을 기준으로 합니다."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Pretendard:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&amp;family=Pretendard:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main>
+        <h1>나라와 도시별로 찾는 여행할인백과</h1>
+        <p>항공권, 숙소, 투어·입장권과 할인쿠폰을 여행지별로 확인하세요.</p>
+        <a href="/japan/">일본 여행 특가 보기</a>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

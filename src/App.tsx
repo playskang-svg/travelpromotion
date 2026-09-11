@@ -2,6 +2,9 @@ import React, { useEffect } from 'react';
 import { ArrowLeft, MapPinned } from 'lucide-react';
 import { DirectoryHubPage } from './pages/DirectoryHubPage';
 import { JapanPage } from './pages/JapanPage';
+import { AboutPage } from './pages/AboutPage';
+
+const SITE_ORIGIN = 'https://travelpromotion.tipspedia.kr';
 
 const normalizePath = (path: string) => {
   if (path === '/') return path;
@@ -11,13 +14,18 @@ const normalizePath = (path: string) => {
 const PAGE_META = {
   '/': {
     title: '여행할인백과 | 국가·도시별 여행 할인 정보',
-    description: '새로 등록된 국가와 도시별 여행 특가, 숙소·입장권, 항공권 검색 페이지를 최신 순으로 확인하세요.',
+    description: '국가와 도시별 항공권 특가, 숙소 할인, 투어·입장권, 여행 준비정보와 할인쿠폰을 최신 순으로 확인하세요.',
     canonicalPath: '/',
   },
   '/japan': {
-    title: '일본 여행 특가 | 여행할인백과',
-    description: '도쿄·오사카·후쿠오카 숙소와 입장권을 살펴보고 트립닷컴 항공권을 바로 검색하는 일본 여행 페이지.',
+    title: '일본 여행 특가·항공권·숙소 할인 | 여행할인백과',
+    description: '도쿄·오사카·후쿠오카 숙소와 유니버설 스튜디오 재팬 입장권을 살펴보고 트립닷컴 일본 항공권을 검색하세요.',
     canonicalPath: '/japan/',
+  },
+  '/about': {
+    title: '정보 운영 원칙 | 여행할인백과',
+    description: '여행할인백과의 여행 상품 확인 기준, 변동 가격 안내와 제휴 링크 운영 원칙을 확인하세요.',
+    canonicalPath: '/about/',
   },
 } as const;
 
@@ -33,6 +41,16 @@ const useRouteMetadata = (path: string) => {
     document.querySelector<HTMLMetaElement>('meta[name="description"]')?.setAttribute('content', meta.description);
     document.querySelector<HTMLMetaElement>('meta[property="og:title"]')?.setAttribute('content', meta.title);
     document.querySelector<HTMLMetaElement>('meta[property="og:description"]')?.setAttribute('content', meta.description);
+    document.querySelector<HTMLMetaElement>('meta[property="og:url"]')?.setAttribute('content', `${SITE_ORIGIN}${meta.canonicalPath}`);
+    document.querySelector<HTMLMetaElement>('meta[property="og:image"]')?.setAttribute('content', `${SITE_ORIGIN}/assets/hero-travel.jpg`);
+    document.querySelector<HTMLMetaElement>('meta[name="twitter:title"]')?.setAttribute('content', meta.title);
+    document.querySelector<HTMLMetaElement>('meta[name="twitter:description"]')?.setAttribute('content', meta.description);
+    document.querySelector<HTMLMetaElement>('meta[name="robots"]')?.setAttribute(
+      'content',
+      PAGE_META[path as keyof typeof PAGE_META]
+        ? 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'
+        : 'noindex,follow',
+    );
 
     let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
@@ -40,7 +58,7 @@ const useRouteMetadata = (path: string) => {
       canonical.rel = 'canonical';
       document.head.appendChild(canonical);
     }
-    canonical.href = new URL(meta.canonicalPath, window.location.origin).href;
+    canonical.href = `${SITE_ORIGIN}${meta.canonicalPath}`;
   }, [path]);
 };
 
@@ -62,5 +80,6 @@ export const App: React.FC = () => {
 
   if (path === '/') return <DirectoryHubPage />;
   if (path === '/japan') return <JapanPage />;
+  if (path === '/about') return <AboutPage />;
   return <NotFoundPage />;
 };

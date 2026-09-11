@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { resolve } from 'node:path';
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -11,5 +12,12 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: false,
+    rollupOptions: {
+      input: {
+        main: resolve(process.cwd(), 'index.html'),
+        japan: resolve(process.cwd(), 'japan/index.html'),
+        about: resolve(process.cwd(), 'about/index.html'),
+      },
+    },
   },
 });
