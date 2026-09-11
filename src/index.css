@@ -226,7 +226,7 @@ body {
   gap: 12px;
 }
 
-.cdn-latency-pill {
+.deal-count-pill {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -236,22 +236,7 @@ body {
   border-radius: var(--radius-full);
   font-size: 0.78rem;
   font-weight: 600;
-  color: #38bdf8;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.cdn-latency-pill:hover {
-  background: rgba(56, 189, 248, 0.12);
-  border-color: rgba(56, 189, 248, 0.35);
-}
-
-.latency-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #38bdf8;
-  box-shadow: 0 0 6px #38bdf8;
+  color: var(--accent-amber);
 }
 
 .btn-primary-gradient {
@@ -389,7 +374,7 @@ body {
 }
 
 @media (max-width: 640px) {
-  .nav-actions .cdn-latency-pill,
+  .nav-actions .deal-count-pill,
   .nav-actions .btn-primary-gradient {
     display: none;
   }
@@ -727,28 +712,26 @@ body {
   min-height: 48px;
 }
 
-@media (min-width: 1080px) {
-  .flight-search-form {
-    gap: 8px;
-  }
-
+@media (min-width: 768px) {
   .flight-search-form-roundtrip {
     grid-template-columns:
-      minmax(0, 250px)
-      minmax(0, 145px)
-      minmax(0, 145px)
-      minmax(0, 74px)
-      minmax(156px, 1fr);
+      minmax(0, 1fr)
+      minmax(0, 1fr)
+      minmax(74px, 0.5fr)
+      minmax(164px, 1.15fr);
     align-items: stretch;
   }
 
   .flight-search-form-oneway {
     grid-template-columns:
-      minmax(0, 2fr)
       minmax(0, 1fr)
       minmax(78px, 0.55fr)
       minmax(156px, 1fr);
     align-items: stretch;
+  }
+
+  .flight-search-form .route-fields {
+    grid-column: 1 / -1;
   }
 
   .btn-search {
@@ -903,7 +886,7 @@ body {
 .stat-desc {
   font-size: 0.75rem;
   color: var(--text-muted);
-  white-space: nowrap;
+  line-height: 1.4;
 }
 
 /* Section Common */

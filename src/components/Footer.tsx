@@ -1,7 +1,15 @@
 import React from 'react';
 import { Plane } from 'lucide-react';
+import { Deal } from '../types';
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  deals: Deal[];
+}
+
+export const Footer: React.FC<FooterProps> = ({ deals }) => {
+  const destinations = [...new Set(deals.map((deal) => deal.location.split(' ')[0]))];
+  const partners = [...new Set(deals.flatMap((deal) => deal.affiliatePartner ? [deal.affiliatePartner] : []))];
+
   return (
     <footer className="footer-site">
       <div className="container footer-grid">
@@ -13,28 +21,24 @@ export const Footer: React.FC = () => {
             </span>
           </div>
           <p className="footer-brand-desc">
-            초고속 Google Firebase Hosting 글로벌 엣지 인프라 기반의 모바일 반응형 프리미엄 여행 프로모션 플랫폼.
+            일본 인기 여행지의 숙소·입장권과 항공권 검색을 한곳에 모은 여행 특가 안내 페이지입니다.
           </p>
           <span className="footer-copy">© 2026 Travel Promotion. All Rights Reserved.</span>
         </div>
 
         <div className="footer-col">
-          <h4>인기 여행지 테마</h4>
-          <a href="#promotions">발리 풀빌라 슈퍼 핫딜</a>
-          <a href="#promotions">파리 & 서유럽 로맨틱 투어</a>
-          <a href="#promotions">일본 온천 료칸 패키지</a>
-          <a href="#promotions">다낭 럭셔리 비치 리조트</a>
-          <a href="#promotions">유럽 얼리버드 직항 항공권</a>
+          <h4>현재 여행지</h4>
+          {destinations.map((destination) => (
+            <a key={destination} href="#promotions">{destination} 상품 보기</a>
+          ))}
         </div>
 
         <div className="footer-col">
-          <h4>클라우드 인프라 & 콘솔</h4>
-          <a href="https://firebase.google.com/docs/hosting" target="_blank" rel="noopener noreferrer">
-            Firebase Hosting 공식 문서 ↗
-          </a>
-          <a href="https://console.firebase.google.com/project/travelpromotion/overview" target="_blank" rel="noopener noreferrer">
-            Firebase Console (travelpromotion) ↗
-          </a>
+          <h4>예약 연결</h4>
+          {partners.map((partner) => (
+            <a key={partner} href="#promotions">{partner} 상품 보기</a>
+          ))}
+          <a href="#search-widget">트립닷컴 항공권 검색</a>
         </div>
       </div>
     </footer>

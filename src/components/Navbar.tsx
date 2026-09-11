@@ -1,18 +1,14 @@
 import React from 'react';
-import { Plane, Menu, Bell } from 'lucide-react';
+import { Plane, Menu, Bell, Tags } from 'lucide-react';
 
 interface NavbarProps {
-  latencyMs: number | null;
-  isPinging: boolean;
-  onMeasurePing: () => void;
+  dealCount: number;
   onOpenSubscribe: () => void;
   onOpenMobileMenu: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
-  latencyMs,
-  isPinging,
-  onMeasurePing,
+  dealCount,
   onOpenSubscribe,
   onOpenMobileMenu,
 }) => {
@@ -27,21 +23,14 @@ export const Navbar: React.FC<NavbarProps> = ({
         </a>
 
         <nav className="nav-links">
-          <a href="#promotions" className="nav-item">한정 특가 핫딜</a>
-          <a href="#destinations" className="nav-item">인기 여행지</a>
+          <a href="#promotions" className="nav-item">여행 특가 모음</a>
+          <a href="#search-widget" className="nav-item">항공권 검색</a>
         </nav>
 
         <div className="nav-actions">
-          <div
-            className="cdn-latency-pill"
-            id="cdn-latency-pill"
-            onClick={onMeasurePing}
-            title="클릭하여 Google Anycast CDN 엣지 핑 재측정"
-          >
-            <span className="latency-dot"></span>
-            <span>
-              {isPinging ? 'CDN 측정 중...' : `CDN 엣지 ${latencyMs ?? 12}ms`}
-            </span>
+          <div className="deal-count-pill" aria-label={`현재 등록된 여행 상품 ${dealCount}개`}>
+            <Tags size={14} />
+            <span>등록 특가 {dealCount}개</span>
           </div>
 
           <button

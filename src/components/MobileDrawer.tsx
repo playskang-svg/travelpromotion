@@ -6,6 +6,7 @@ interface MobileDrawerProps {
   onClose: () => void;
   onOpenSubscribe: () => void;
   likedCount: number;
+  dealCount: number;
   onScrollToLikes: () => void;
 }
 
@@ -14,6 +15,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
   onClose,
   onOpenSubscribe,
   likedCount,
+  dealCount,
   onScrollToLikes,
 }) => {
   return (
@@ -49,15 +51,15 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
               onClick={onClose}
             >
               <Flame size={18} color="#f59e0b" />
-              <span>실시간 특가 핫딜</span>
+              <span>여행 특가 모음</span>
             </a>
             <a
-              href="#destinations"
+              href="#search-widget"
               className="drawer-nav-item"
               onClick={onClose}
             >
               <MapPin size={18} color="#06b6d4" />
-              <span>추천 여행지 검색</span>
+              <span>항공권 검색</span>
             </a>
             <button
               className="drawer-nav-item"
@@ -86,7 +88,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
             <span>특가 얼리버드 알림 받기</span>
           </button>
           <div style={{ fontSize: '0.74rem', color: '#64748b', textAlign: 'center', marginTop: '12px' }}>
-            Firebase Cloud Live Edge • v1.0
+            현재 등록된 여행 상품 {dealCount}개
           </div>
         </div>
       </div>
