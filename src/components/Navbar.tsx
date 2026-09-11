@@ -16,17 +16,18 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className="navbar" id="main-header">
       <div className="container nav-inner">
-        <a href="/" className="brand-logo" id="brand-logo-link">
+        <a href="/" className="brand-logo" id="brand-logo-link" aria-label="여행할인백과 홈">
           <Plane className="logo-compass-icon" size={24} />
-          <span className="logo-title">
-            Travel<span className="highlight">Promotion</span>
+          <span className="logo-title brand-korean">
+            여행<span className="highlight">할인백과</span>
           </span>
         </a>
 
         <nav className="nav-links">
-          <a href="/" className="nav-item"><Globe2 size={15} /> 전체 여행</a>
-          <a href="#promotions" className="nav-item">여행 특가 모음</a>
-          <a href="#search-widget" className="nav-item">항공권 검색</a>
+          <a href="/#latest-directory-heading" className="nav-item"><Globe2 size={15} /> 여행지</a>
+          <a href="#search-widget" className="nav-item">항공권</a>
+          <a href="#promotions" className="nav-item">숙소·입장권</a>
+          <a href="/#travel-information" className="nav-item">여행정보</a>
           <a
             href={RELATED_SITES.travelCoupon}
             className="nav-item nav-item-coupon"
