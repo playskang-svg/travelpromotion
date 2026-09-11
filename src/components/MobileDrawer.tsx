@@ -1,5 +1,6 @@
 import React from 'react';
-import { X, Plane, Flame, MapPin, Bell, Heart } from 'lucide-react';
+import { X, Plane, Flame, MapPin, Bell, Heart, TicketPercent } from 'lucide-react';
+import { RELATED_SITES } from '../data/sites';
 
 interface MobileDrawerProps {
   isOpen: boolean;
@@ -60,6 +61,16 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
             >
               <MapPin size={18} color="#06b6d4" />
               <span>항공권 검색</span>
+            </a>
+            <a
+              href={RELATED_SITES.travelCoupon}
+              className="drawer-nav-item"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={onClose}
+            >
+              <TicketPercent size={18} color="#a855f7" />
+              <span>여행 할인쿠폰</span>
             </a>
             <button
               className="drawer-nav-item"

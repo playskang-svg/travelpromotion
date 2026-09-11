@@ -1,5 +1,6 @@
 import React from 'react';
 import { Plane, Menu, Bell, Tags } from 'lucide-react';
+import { RELATED_SITES } from '../data/sites';
 
 interface NavbarProps {
   dealCount: number;
@@ -15,7 +16,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className="navbar" id="main-header">
       <div className="container nav-inner">
-        <a href="#" className="brand-logo" id="brand-logo-link">
+        <a href="#hero" className="brand-logo" id="brand-logo-link">
           <Plane className="logo-compass-icon" size={24} />
           <span className="logo-title">
             Travel<span className="highlight">Promotion</span>
@@ -25,6 +26,14 @@ export const Navbar: React.FC<NavbarProps> = ({
         <nav className="nav-links">
           <a href="#promotions" className="nav-item">여행 특가 모음</a>
           <a href="#search-widget" className="nav-item">항공권 검색</a>
+          <a
+            href={RELATED_SITES.travelCoupon}
+            className="nav-item nav-item-coupon"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            할인쿠폰
+          </a>
         </nav>
 
         <div className="nav-actions">

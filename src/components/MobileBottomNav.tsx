@@ -1,5 +1,6 @@
 import React from 'react';
-import { Compass, Flame, Search, Heart } from 'lucide-react';
+import { Compass, Flame, Search, Heart, TicketPercent } from 'lucide-react';
+import { RELATED_SITES } from '../data/sites';
 
 interface MobileBottomNavProps {
   likedCount: number;
@@ -41,6 +42,17 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
         <Search size={20} />
         <span>검색</span>
       </button>
+
+      <a
+        className="bottom-nav-item"
+        href={RELATED_SITES.travelCoupon}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="트래블쿠폰 여행 할인코드 사이트 열기"
+      >
+        <TicketPercent size={20} />
+        <span>할인쿠폰</span>
+      </a>
 
       <button
         className={`bottom-nav-item ${isShowingLikedOnly ? 'active' : ''}`}

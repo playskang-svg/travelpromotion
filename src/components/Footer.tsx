@@ -1,6 +1,7 @@
 import React from 'react';
 import { Plane } from 'lucide-react';
 import { Deal } from '../types';
+import { RELATED_SITES } from '../data/sites';
 
 interface FooterProps {
   deals: Deal[];
@@ -39,6 +40,9 @@ export const Footer: React.FC<FooterProps> = ({ deals }) => {
             <a key={partner} href="#promotions">{partner} 상품 보기</a>
           ))}
           <a href="#search-widget">트립닷컴 항공권 검색</a>
+          <a href={RELATED_SITES.travelCoupon} target="_blank" rel="noopener noreferrer">
+            트래블쿠폰 할인코드 모음 ↗
+          </a>
         </div>
       </div>
     </footer>
