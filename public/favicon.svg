@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="여행할인백과">
+  <rect width="64" height="64" rx="16" fill="#060912"/>
+  <circle cx="32" cy="32" r="23" fill="none" stroke="#f59e0b" stroke-width="3"/>
+  <path d="M16 35l14-4 9-14c1-2 4-3 6-2s2 4 1 6l-8 14 9 8-3 4-13-6-7 7-4-1 4-10-8-2z" fill="#fbbf24"/>
+</svg>

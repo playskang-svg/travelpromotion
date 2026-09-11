@@ -6,10 +6,16 @@
       "**/.*",
       "**/node_modules/**"
     ],
-    "rewrites": [
+    "redirects": [
       {
-        "source": "**",
-        "destination": "/index.html"
+        "source": "/japan",
+        "destination": "/japan/",
+        "type": 301
+      },
+      {
+        "source": "/about",
+        "destination": "/about/",
+        "type": 301
       }
     ],
     "headers": [
@@ -24,6 +30,15 @@
       },
       {
         "source": "/japan/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/about/**",
         "headers": [
           {
             "key": "Cache-Control",

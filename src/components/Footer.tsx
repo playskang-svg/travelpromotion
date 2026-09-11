@@ -24,6 +24,9 @@ export const Footer: React.FC<FooterProps> = ({ deals }) => {
           <p className="footer-brand-desc">
             일본 인기 여행지의 숙소·입장권과 항공권 검색을 한곳에 모은 여행 특가 안내 페이지입니다.
           </p>
+          <p className="footer-affiliate-disclosure">
+            일부 링크를 통해 예약이 이루어지면 수수료를 받을 수 있습니다.
+          </p>
           <span className="footer-copy">© 2026 여행할인백과. All Rights Reserved.</span>
         </div>
 
@@ -43,6 +46,7 @@ export const Footer: React.FC<FooterProps> = ({ deals }) => {
           <a href={RELATED_SITES.travelCoupon} target="_blank" rel="noopener noreferrer">
             트래블쿠폰 할인코드 모음 ↗
           </a>
+          <a href="/about/">정보 운영 원칙</a>
         </div>
       </div>
     </footer>

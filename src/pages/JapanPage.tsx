@@ -11,6 +11,8 @@ import { DealsSection } from '../components/DealsSection';
 import { ReservationModal } from '../components/ReservationModal';
 import { Footer } from '../components/Footer';
 import { Toast, ToastMessage } from '../components/Toast';
+import { FaqSection } from '../components/FaqSection';
+import { JAPAN_FAQS } from '../data/seo';
 
 export const JapanPage: React.FC = () => {
   // State
@@ -184,6 +186,14 @@ export const JapanPage: React.FC = () => {
           onReserve={(deal) => setModalState({ isOpen: true, dealTitle: deal.title })}
           isShowingLikedOnly={isShowingLikedOnly}
           onResetFilter={handleResetFilter}
+        />
+
+        <FaqSection
+          id="japan-travel-faq"
+          eyebrow="일본 여행 정보"
+          title="일본 여행 특가 자주 묻는 질문"
+          description="항공권 검색과 숙소·입장권 예약 전에 확인할 내용을 모았습니다. 최종 확인 2026년 9월 11일."
+          items={JAPAN_FAQS}
         />
       </main>
 

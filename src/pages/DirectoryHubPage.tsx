@@ -17,6 +17,8 @@ import {
   getDirectoryLinkedDealCount,
 } from '../data/directories';
 import { RELATED_SITES } from '../data/sites';
+import { ROOT_FAQS } from '../data/seo';
+import { FaqSection } from '../components/FaqSection';
 
 const formatUpdatedAt = (date: string) => {
   const parsed = new Date(`${date}T00:00:00+09:00`);
@@ -210,6 +212,14 @@ export const DirectoryHubPage: React.FC = () => {
             </div>
           </div>
         </section>
+
+        <FaqSection
+          id="travel-discount-faq"
+          eyebrow="여행 할인 정보"
+          title="여행할인백과 자주 묻는 질문"
+          description="가격 확인과 제휴 링크 이용 전에 알아둘 기준을 정리했습니다."
+          items={ROOT_FAQS}
+        />
       </main>
 
       <footer className="directory-footer">
@@ -219,6 +229,7 @@ export const DirectoryHubPage: React.FC = () => {
             <span className="logo-title brand-korean">여행<span className="highlight">할인백과</span></span>
           </a>
           <p>국가와 도시별 여행 정보, 특가 상품, 항공권 검색을 연결합니다.</p>
+          <a className="directory-footer-link" href="/about/">정보 운영 원칙</a>
           <span>© 2026 여행할인백과. All Rights Reserved.</span>
         </div>
       </footer>
