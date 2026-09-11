@@ -220,6 +220,10 @@ body {
   color: var(--accent-amber);
 }
 
+.nav-item-coupon {
+  color: #c084fc;
+}
+
 .nav-actions {
   display: flex;
   align-items: center;
@@ -405,6 +409,7 @@ body {
   transition: all 0.2s;
   position: relative;
   min-width: 56px;
+  text-decoration: none;
 }
 
 .bottom-nav-item.active {
