@@ -1,22 +1,11 @@
 {
   "hosting": {
     "public": "dist",
+    "trailingSlash": true,
     "ignore": [
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
-    ],
-    "redirects": [
-      {
-        "source": "/japan",
-        "destination": "/japan/",
-        "type": 301
-      },
-      {
-        "source": "/about",
-        "destination": "/about/",
-        "type": 301
-      }
     ],
     "headers": [
       {
