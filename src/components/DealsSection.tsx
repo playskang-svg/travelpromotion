@@ -90,7 +90,7 @@ export const DealsSection: React.FC<DealsSectionProps> = ({
                 <Flame size={40} color="#f59e0b" />
                 <h3 style={{ fontSize: '1.25rem' }}>검색 조건과 일치하는 특가가 없습니다</h3>
                 <p style={{ color: '#94a3b8', maxWidth: '360px', fontSize: '0.9rem' }}>
-                  다른 여행지 키워드나 전체보기 탭을 선택하여 전 세계 한정 특가를 확인해 보세요.
+                  다른 여행지 탭을 선택하거나 전체 여행 상품을 다시 확인해 보세요.
                 </p>
               </>
             )}

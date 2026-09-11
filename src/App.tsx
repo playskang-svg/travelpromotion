@@ -29,8 +29,6 @@ export const App: React.FC = () => {
     dealTitle: '',
   });
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
-  const [latencyMs, setLatencyMs] = useState<number | null>(null);
-  const [isPinging, setIsPinging] = useState(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const [activeNavSection, setActiveNavSection] = useState('hero');
 
@@ -51,30 +49,6 @@ export const App: React.FC = () => {
       setToasts((prev) => prev.filter((t) => t.id !== id));
     }, 2800);
   }, []);
-
-  // Measure CDN Latency
-  const measureCdnLatency = useCallback(async () => {
-    setIsPinging(true);
-    const start = performance.now();
-    try {
-      await fetch('https://www.gstatic.com/generate_204?t=' + Date.now(), {
-        mode: 'no-cors',
-        cache: 'no-store',
-      });
-      const ms = Math.max(8, Math.round(performance.now() - start));
-      setLatencyMs(ms);
-      addToast(`구글 Anycast CDN 엣지 응답: ${ms}ms`, 'info');
-    } catch {
-      setLatencyMs(14);
-    } finally {
-      setIsPinging(false);
-    }
-  }, [addToast]);
-
-  // Initial ping
-  useEffect(() => {
-    measureCdnLatency();
-  }, [measureCdnLatency]);
 
   // Scroll section spy for mobile nav
   useEffect(() => {
@@ -132,7 +106,7 @@ export const App: React.FC = () => {
       const searchWidget = document.getElementById('search-widget');
       if (searchWidget) {
         searchWidget.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        const input = document.getElementById('input-dest');
+        const input = document.getElementById('flight-origin');
         input?.focus();
       }
     } else {
@@ -163,9 +137,7 @@ export const App: React.FC = () => {
 
       {/* Top Navbar */}
       <Navbar
-        latencyMs={latencyMs}
-        isPinging={isPinging}
-        onMeasurePing={measureCdnLatency}
+        dealCount={deals.length}
         onOpenSubscribe={() => setModalState({ isOpen: true, dealTitle: '얼리버드 프로모션 정기 구독' })}
         onOpenMobileMenu={() => setIsMobileDrawerOpen(true)}
       />
@@ -176,6 +148,7 @@ export const App: React.FC = () => {
         onClose={() => setIsMobileDrawerOpen(false)}
         onOpenSubscribe={() => setModalState({ isOpen: true, dealTitle: '얼리버드 프로모션 정기 구독' })}
         likedCount={likedDealIds.length}
+        dealCount={deals.length}
         onScrollToLikes={() => {
           setIsShowingLikedOnly(true);
           const el = document.getElementById('promotions');
@@ -185,7 +158,7 @@ export const App: React.FC = () => {
 
       <main>
         {/* Hero with Search Widget */}
-        <HeroSection>
+        <HeroSection deals={deals}>
           <SearchWidget />
         </HeroSection>
 
@@ -206,7 +179,7 @@ export const App: React.FC = () => {
       </main>
 
       {/* Footer */}
-      <Footer />
+      <Footer deals={deals} />
 
       {/* Mobile Bottom Navigation */}
       <MobileBottomNav
