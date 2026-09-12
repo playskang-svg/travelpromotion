@@ -19,6 +19,7 @@ import {
 import { RELATED_SITES } from '../data/sites';
 import { ROOT_FAQS } from '../data/seo';
 import { FaqSection } from '../components/FaqSection';
+import { TravelTipsSection } from '../components/TravelTipsSection';
 
 const formatUpdatedAt = (date: string) => {
   const parsed = new Date(`${date}T00:00:00+09:00`);
@@ -53,9 +54,9 @@ const INFORMATION_CATEGORIES = [
   },
   {
     title: '여행 준비정보',
-    description: '준비물, eSIM·유심, 여행자보험과 환전 정보를 묶어 안내합니다.',
-    keywords: '준비물 · 유심 · 보험 · 환전',
-    href: '#latest-directory-heading',
+    description: '환전·트래블카드, 공항 라운지, 로밍·eSIM, 여행자보험까지 출발 전 준비를 묶어 안내합니다.',
+    keywords: '환전 · 라운지 · 유심 · 보험',
+    href: '#travel-tips',
     icon: BookOpen,
   },
 ] as const;
@@ -86,6 +87,7 @@ export const DirectoryHubPage: React.FC = () => {
             <a href="/japan/#promotions">숙소</a>
             <a href="/japan/#promotions">투어·입장권</a>
             <a href="#travel-information">여행정보</a>
+            <a href="#travel-tips">여행꿀팁</a>
           </nav>
 
           <a
@@ -212,6 +214,13 @@ export const DirectoryHubPage: React.FC = () => {
             </div>
           </div>
         </section>
+
+        <TravelTipsSection
+          id="travel-tips"
+          eyebrow="출발 전 여행 준비"
+          title="여행 준비정보 · 여행꿀팁"
+          description="환전과 트래블카드, 공항 라운지, 해외 데이터, 여행자보험까지 공식 안내를 확인해 정리한 글을 트래블쿠폰에서 이어서 볼 수 있습니다."
+        />
 
         <FaqSection
           id="travel-discount-faq"
