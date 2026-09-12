@@ -12,7 +12,18 @@ import { ReservationModal } from '../components/ReservationModal';
 import { Footer } from '../components/Footer';
 import { Toast, ToastMessage } from '../components/Toast';
 import { FaqSection } from '../components/FaqSection';
+import { TravelTipsSection } from '../components/TravelTipsSection';
 import { JAPAN_FAQS } from '../data/seo';
+
+// 일본 여행 준비와 직접 이어지는 글만 고른다. 유럽 트래블카드처럼 다른 지역 글은 뺀다.
+const JAPAN_PREP_TIPS = [
+  'hana-travelog-card-guide',
+  'overseas-esim-guide',
+  'overseas-roaming-how-to',
+  'incheon-airport-lounge-free-card',
+  'travel-insurance-flight-delay',
+  'shinhan-exchange-rate-discount',
+];
 
 export const JapanPage: React.FC = () => {
   // State
@@ -186,6 +197,14 @@ export const JapanPage: React.FC = () => {
           onReserve={(deal) => setModalState({ isOpen: true, dealTitle: deal.title })}
           isShowingLikedOnly={isShowingLikedOnly}
           onResetFilter={handleResetFilter}
+        />
+
+        <TravelTipsSection
+          id="japan-travel-tips"
+          eyebrow="일본 가기 전 준비"
+          title="숙소를 골랐다면, 출발 전 준비 꿀팁"
+          description="엔화 환전과 트래블카드, 일본에서 쓸 데이터, 인천공항 라운지, 항공편 지연 대비까지 출국 전에 확인할 내용입니다."
+          slugs={JAPAN_PREP_TIPS}
         />
 
         <FaqSection

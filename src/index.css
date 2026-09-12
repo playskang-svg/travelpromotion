@@ -2717,3 +2717,53 @@ a.btn-reserve {
     grid-template-columns: 1fr;
   }
 }
+
+/* 트래블쿠폰 여행꿀팁 연결 섹션 — information-category 카드 스타일을 그대로 쓰고 격자만 3열로 둔다 */
+.travel-tips-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.travel-tip-card {
+  min-height: 210px;
+}
+
+.travel-tip-card strong {
+  font-size: 1.02rem;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.travel-tip-card .information-category-keywords {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.travel-tips-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 22px;
+  color: var(--accent-amber);
+  font-size: 0.85rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+@media (max-width: 1024px) {
+  .travel-tips-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .travel-tips-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .travel-tip-card {
+    min-height: 0;
+  }
+}
