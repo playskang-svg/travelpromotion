@@ -211,7 +211,7 @@ export const JapanPage: React.FC = () => {
           id="japan-travel-faq"
           eyebrow="일본 여행 정보"
           title="일본 여행 특가 자주 묻는 질문"
-          description="항공권 검색과 숙소·입장권 예약 전에 확인할 내용을 모았습니다. 최종 확인 2026년 9월 11일."
+          description="항공권 검색과 숙소·입장권 예약 전에 확인할 내용을 모았습니다. 최종 확인 2026년 9월 15일."
           items={JAPAN_FAQS}
         />
       </main>
