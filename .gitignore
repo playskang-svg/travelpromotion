@@ -7,5 +7,7 @@ firebase-debug.log*
 .DS_Store
 *.log
 .wrangler/
-.claude/
+.claude/*
+!.claude/settings.json
+!.claude/hooks/
 .agents/
