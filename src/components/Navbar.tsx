@@ -1,5 +1,5 @@
 import React from 'react';
-import { Plane, Menu, Bell, Tags, Globe2 } from 'lucide-react';
+import { Plane, Menu, Bell, Tags, ChevronDown } from 'lucide-react';
 import { RELATED_SITES } from '../data/sites';
 
 interface NavbarProps {
@@ -24,17 +24,27 @@ export const Navbar: React.FC<NavbarProps> = ({
         </a>
 
         <nav className="nav-links">
-          <a href="/#latest-directory-heading" className="nav-item"><Globe2 size={15} /> 여행지</a>
-          <a href="#search-widget" className="nav-item">항공권</a>
-          <a href="#promotions" className="nav-item">숙소·입장권</a>
-          <a href="/#travel-information" className="nav-item">여행정보</a>
+          <details className="nav-item-group">
+            <summary className="nav-item nav-item-trigger">
+              일본여행 할인코드 <ChevronDown size={14} />
+            </summary>
+            <div className="nav-dropdown">
+              <a href="/japan/?cat=tokyo#promotions" className="nav-dropdown-item">도쿄 숙소 할인코드</a>
+              <a href="/japan/?cat=osaka#promotions" className="nav-dropdown-item">오사카 숙소 할인코드</a>
+              <a href="/japan/?cat=fukuoka#promotions" className="nav-dropdown-item">후쿠오카 숙소 할인코드</a>
+              <a href="/japan/?cat=ticket#promotions" className="nav-dropdown-item">유니버설 스튜디오 입장권</a>
+              <a href="/japan/#promotions" className="nav-dropdown-item nav-dropdown-all">전체 보기</a>
+            </div>
+          </details>
+          <a href="#search-widget" className="nav-item">항공권 할인</a>
+          <a href="/#travel-tips" className="nav-item">여행 준비정보</a>
           <a
             href={RELATED_SITES.travelCoupon}
             className="nav-item nav-item-coupon"
             target="_blank"
             rel="noopener noreferrer"
           >
-            할인쿠폰
+            여행 할인쿠폰
           </a>
         </nav>
 

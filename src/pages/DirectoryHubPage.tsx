@@ -4,6 +4,7 @@ import {
   BedDouble,
   BookOpen,
   CalendarDays,
+  ChevronDown,
   FolderTree,
   Globe2,
   MapPin,
@@ -20,6 +21,7 @@ import { RELATED_SITES } from '../data/sites';
 import { ROOT_FAQS } from '../data/seo';
 import { FaqSection } from '../components/FaqSection';
 import { TravelTipsSection } from '../components/TravelTipsSection';
+import { PartnerStrip } from '../components/PartnerStrip';
 
 const formatUpdatedAt = (date: string) => {
   const parsed = new Date(`${date}T00:00:00+09:00`);
@@ -32,21 +34,21 @@ const formatUpdatedAt = (date: string) => {
 
 const INFORMATION_CATEGORIES = [
   {
-    title: '항공권 할인',
+    title: '항공권 할인코드',
     description: '특가 항공권, 저렴한 예약 시점과 노선별 검색 정보를 모읍니다.',
     keywords: '항공권 특가 · 가격 비교',
     href: '/japan/#search-widget',
     icon: Plane,
   },
   {
-    title: '숙소 할인',
+    title: '숙소 할인코드',
     description: '호텔 특가, 숙박 쿠폰과 여행지별 위치 좋은 숙소를 정리합니다.',
     keywords: '호텔 특가 · 숙박 쿠폰',
     href: '/japan/#promotions',
     icon: BedDouble,
   },
   {
-    title: '투어·입장권',
+    title: '투어·입장권 할인코드',
     description: '현지 투어, 테마파크 입장권과 교통패스를 지역별로 모읍니다.',
     keywords: '현지 투어 · 입장권 · 패스',
     href: '/japan/#promotions',
@@ -82,12 +84,23 @@ export const DirectoryHubPage: React.FC = () => {
           </a>
 
           <nav className="directory-main-nav" aria-label="여행할인백과 주요 메뉴">
-            <a href="#latest-directory-heading">여행지</a>
-            <a href="/japan/#search-widget">항공권</a>
-            <a href="/japan/#promotions">숙소</a>
-            <a href="/japan/#promotions">투어·입장권</a>
-            <a href="#travel-information">여행정보</a>
-            <a href="#travel-tips">여행꿀팁</a>
+            {/* 가로 스크롤 바(overflow-x) 안에서는 드롭다운이 잘려 보이지 않아, 데스크톱엔 드롭다운을 · 모바일 스크롤 바엔 단일 링크를 보인다 */}
+            <details className="nav-item-group nav-item-group-desktop">
+              <summary className="nav-item-trigger">
+                일본여행 할인코드 <ChevronDown size={14} />
+              </summary>
+              <div className="nav-dropdown">
+                <a href="/japan/?cat=tokyo#promotions" className="nav-dropdown-item">도쿄 숙소 할인코드</a>
+                <a href="/japan/?cat=osaka#promotions" className="nav-dropdown-item">오사카 숙소 할인코드</a>
+                <a href="/japan/?cat=fukuoka#promotions" className="nav-dropdown-item">후쿠오카 숙소 할인코드</a>
+                <a href="/japan/?cat=ticket#promotions" className="nav-dropdown-item">유니버설 스튜디오 입장권</a>
+                <a href="/japan/#promotions" className="nav-dropdown-item nav-dropdown-all">전체 보기</a>
+              </div>
+            </details>
+            <a href="/japan/#promotions" className="nav-item-group-mobile">일본여행 할인코드</a>
+            <a href="/japan/#search-widget">항공권 할인</a>
+            <a href="#travel-tips">여행 준비정보</a>
+            <a href="#latest-directory-heading">여행지 전체</a>
           </nav>
 
           <a
@@ -130,6 +143,8 @@ export const DirectoryHubPage: React.FC = () => {
             </aside>
           </div>
         </section>
+
+        <PartnerStrip />
 
         <section className="information-category-section" id="travel-information" aria-labelledby="information-category-heading">
           <div className="container">
@@ -238,6 +253,7 @@ export const DirectoryHubPage: React.FC = () => {
             <span className="logo-title brand-korean">여행<span className="highlight">할인백과</span></span>
           </a>
           <p>국가와 도시별 여행 정보, 특가 상품, 항공권 검색을 연결합니다.</p>
+          <a className="directory-footer-link" href="/japan/#promotions">일본여행 할인코드</a>
           <a className="directory-footer-link" href="/about/">정보 운영 원칙</a>
           <span>© 2026 여행할인백과. All Rights Reserved.</span>
         </div>
