@@ -43,8 +43,15 @@ export const Footer: React.FC<FooterProps> = ({ deals }) => {
             <a key={partner} href="#promotions">{partner} 상품 보기</a>
           ))}
           <a href="#search-widget">트립닷컴 항공권 검색</a>
+        </div>
+
+        <div className="footer-col">
+          <h4>카테고리</h4>
+          <a href="/japan/?cat=tokyo#promotions">일본여행 할인코드</a>
+          <a href="#search-widget">항공권 할인</a>
+          <a href="/#travel-tips">여행 준비정보</a>
           <a href={RELATED_SITES.travelCoupon} target="_blank" rel="noopener noreferrer">
-            트래블쿠폰 할인코드 모음 ↗
+            여행 할인쿠폰 ↗
           </a>
           <a href="/about/">정보 운영 원칙</a>
         </div>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Plane, Flame, MapPin, Bell, Heart, TicketPercent, Globe2, BookOpen } from 'lucide-react';
+import { X, Plane, MapPin, Bell, Heart, TicketPercent, BookOpen, Building2 } from 'lucide-react';
 import { RELATED_SITES } from '../data/sites';
 
 interface MobileDrawerProps {
@@ -46,29 +46,37 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
           </div>
 
           <div className="drawer-nav">
-            <a href="/" className="drawer-nav-item">
-              <Globe2 size={18} color="#34d399" />
-              <span>여행지</span>
-            </a>
-            <a
-              href="#promotions"
-              className="drawer-nav-item"
-              onClick={onClose}
-            >
-              <Flame size={18} color="#f59e0b" />
-              <span>숙소·입장권</span>
-            </a>
+            <div className="drawer-nav-group">
+              <span className="drawer-nav-group-title">
+                <Building2 size={14} /> 일본여행 할인코드
+              </span>
+              <div className="drawer-nav-sub">
+                <a href="/japan/?cat=tokyo#promotions" className="drawer-nav-item" onClick={onClose}>
+                  <span>도쿄 숙소 할인코드</span>
+                </a>
+                <a href="/japan/?cat=osaka#promotions" className="drawer-nav-item" onClick={onClose}>
+                  <span>오사카 숙소 할인코드</span>
+                </a>
+                <a href="/japan/?cat=fukuoka#promotions" className="drawer-nav-item" onClick={onClose}>
+                  <span>후쿠오카 숙소 할인코드</span>
+                </a>
+                <a href="/japan/?cat=ticket#promotions" className="drawer-nav-item" onClick={onClose}>
+                  <span>유니버설 스튜디오 입장권</span>
+                </a>
+              </div>
+            </div>
+
             <a
               href="#search-widget"
               className="drawer-nav-item"
               onClick={onClose}
             >
               <MapPin size={18} color="#06b6d4" />
-              <span>항공권</span>
+              <span>항공권 할인</span>
             </a>
-            <a href="/#travel-information" className="drawer-nav-item">
+            <a href="/#travel-tips" className="drawer-nav-item">
               <BookOpen size={18} color="#38bdf8" />
-              <span>여행정보</span>
+              <span>여행 준비정보</span>
             </a>
             <a
               href={RELATED_SITES.travelCoupon}

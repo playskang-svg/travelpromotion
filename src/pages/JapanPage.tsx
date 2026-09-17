@@ -7,6 +7,8 @@ import { MobileDrawer } from '../components/MobileDrawer';
 import { MobileBottomNav } from '../components/MobileBottomNav';
 import { HeroSection } from '../components/HeroSection';
 import { SearchWidget } from '../components/SearchWidget';
+import { PartnerStrip } from '../components/PartnerStrip';
+import { FeaturedPicks } from '../components/FeaturedPicks';
 import { DealsSection } from '../components/DealsSection';
 import { ReservationModal } from '../components/ReservationModal';
 import { Footer } from '../components/Footer';
@@ -24,6 +26,12 @@ const JAPAN_PREP_TIPS = [
   'travel-insurance-flight-delay',
   'shinhan-exchange-rate-discount',
 ];
+
+// 매거진형 추천 그리드(1개 큰 카드 + 3개 작은 카드)에 쓸 상품 — 도시 1곳씩 + 입장권 1개로 구성한다.
+const FEATURED_LARGE_ID = 'park-front-hotel-usj';
+const FEATURED_SMALL_IDS = ['hotel-gracery-shinjuku', 'the-blossom-hakata-premier', 'usj-one-day-studio-pass'];
+
+const VALID_CATEGORY_PARAMS: CategoryType[] = ['tokyo', 'osaka', 'fukuoka', 'ticket'];
 
 export const JapanPage: React.FC = () => {
   // State
@@ -45,6 +53,26 @@ export const JapanPage: React.FC = () => {
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const [activeNavSection, setActiveNavSection] = useState('hero');
+
+  // 메가 메뉴·드로어에서 ?cat=tokyo 같은 링크로 들어오면 해당 카테고리 탭을 바로 연다.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const cat = params.get('cat');
+    if (cat && (VALID_CATEGORY_PARAMS as string[]).includes(cat)) {
+      setActiveCategory(cat as CategoryType);
+    }
+  }, []);
+
+  const featuredLarge = useMemo(
+    () => deals.find((deal) => deal.id === FEATURED_LARGE_ID),
+    [deals],
+  );
+  const featuredSmall = useMemo(
+    () => FEATURED_SMALL_IDS.map((id) => deals.find((deal) => deal.id === id)).filter(
+      (deal): deal is Deal => deal != null,
+    ),
+    [deals],
+  );
 
   // Persist likes
   useEffect(() => {
@@ -183,6 +211,13 @@ export const JapanPage: React.FC = () => {
         <HeroSection deals={deals}>
           <SearchWidget />
         </HeroSection>
+
+        <PartnerStrip />
+
+        {/* Magazine-style featured picks */}
+        {featuredLarge && featuredSmall.length > 0 && (
+          <FeaturedPicks large={featuredLarge} small={featuredSmall} />
+        )}
 
         {/* Deals Section */}
         <DealsSection

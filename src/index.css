@@ -231,6 +231,67 @@ body {
   color: #c084fc;
 }
 
+/* Mega menu dropdown (desktop + mobile nav category groups) — native <details> so tap-to-open works on every device without JS */
+.nav-item-group {
+  position: relative;
+}
+
+.nav-item-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.nav-item-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.nav-item-group[open] .nav-item-trigger {
+  color: var(--accent-amber);
+}
+
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 208px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 8px;
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 110;
+}
+
+.nav-dropdown-item {
+  display: block;
+  padding: 9px 12px;
+  border-radius: var(--radius-xs);
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-dropdown-item:hover {
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--accent-amber);
+}
+
+.nav-dropdown-all {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-glass);
+  color: var(--accent-amber);
+}
+
 .nav-actions {
   display: flex;
   align-items: center;
@@ -354,6 +415,38 @@ body {
 .drawer-nav-item:hover, .drawer-nav-item:active {
   background: rgba(245, 158, 11, 0.15);
   color: var(--accent-amber);
+}
+
+.drawer-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.drawer-nav-group-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.drawer-nav-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 4px;
+}
+
+.drawer-nav-sub .drawer-nav-item {
+  font-size: 0.92rem;
+  font-weight: 550;
+  padding: 10px 14px 10px 32px;
+  background: transparent;
 }
 
 .drawer-footer {
@@ -1269,6 +1362,189 @@ a.btn-reserve {
   color: var(--text-muted, #94a3b8);
 }
 
+/* Partner strip — scrolling row of affiliate store shortcuts */
+.partner-strip {
+  position: relative;
+  z-index: 2;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border-glass);
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent);
+}
+
+.partner-strip .container {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.partner-strip-label {
+  flex-shrink: 0;
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.partner-track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  animation: partnerScroll 26s linear infinite;
+}
+
+.partner-strip:hover .partner-track {
+  animation-play-state: paused;
+}
+
+@keyframes partnerScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.partner-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-glass);
+  color: var(--text-high);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.partner-badge:hover {
+  border-color: var(--border-glass-hover);
+  color: var(--accent-amber);
+}
+
+/* Featured picks — magazine-style 1 large + 3 small image grid */
+.featured-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 14px;
+}
+
+.featured-grid-small {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.featured-tile {
+  position: relative;
+  display: block;
+  min-height: 168px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  text-decoration: none;
+  border: 1px solid var(--border-glass);
+}
+
+.featured-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.featured-tile:hover img {
+  transform: scale(1.06);
+}
+
+.featured-tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.15) 55%, rgba(0, 0, 0, 0) 100%);
+}
+
+.featured-tile-content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 18px 20px;
+}
+
+.featured-tile-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent-amber);
+  color: #060912;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  margin-bottom: 10px;
+}
+
+.featured-tile-title {
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+.featured-tile-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  color: var(--accent-amber);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.featured-tile-large {
+  min-height: 420px;
+}
+
+.featured-tile-large .featured-tile-content {
+  padding: 26px 28px;
+}
+
+.featured-tile-large .featured-tile-title {
+  font-size: 1.6rem;
+}
+
+@media (max-width: 860px) {
+  .featured-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-grid-small {
+    grid-template-rows: none;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .featured-tile-large {
+    min-height: 260px;
+  }
+
+  .featured-tile {
+    min-height: 150px;
+  }
+}
+
+@media (max-width: 620px) {
+  .featured-grid-small {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Cloud Infrastructure Monitor Section */
 .cloud-section {
   background: linear-gradient(180deg, transparent 0%, rgba(13, 20, 36, 0.4) 50%, transparent 100%);
@@ -1675,8 +1951,8 @@ a.btn-reserve {
 
 @media (min-width: 768px) {
   .footer-grid {
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 40px;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 32px;
   }
 }
 
@@ -1754,6 +2030,26 @@ a.btn-reserve {
 
 .directory-main-nav a:hover {
   color: var(--accent-amber);
+}
+
+.directory-main-nav .nav-item-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.directory-main-nav .nav-item-trigger:hover {
+  color: var(--accent-amber);
+}
+
+.nav-item-group-mobile {
+  display: none;
 }
 
 .directory-coupon-link {
@@ -2528,6 +2824,20 @@ a.btn-reserve {
 
   .directory-main-nav::-webkit-scrollbar {
     display: none;
+  }
+
+  /* overflow-x: auto 안에서는 절대 위치 드롭다운이 잘려 보이므로, 이 폭에서는 단일 링크로 대신한다 */
+  .directory-main-nav .nav-item-group-desktop {
+    display: none;
+  }
+
+  .directory-main-nav .nav-item-group-mobile {
+    display: inline-flex;
+    color: var(--text-muted);
+    font-size: 0.86rem;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
   }
 
   .directory-hero {
