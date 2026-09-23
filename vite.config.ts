@@ -16,6 +16,8 @@ export default defineConfig({
       input: {
         main: resolve(process.cwd(), 'index.html'),
         japan: resolve(process.cwd(), 'japan/index.html'),
+        vietnam: resolve(process.cwd(), 'vietnam/index.html'),
+        bali: resolve(process.cwd(), 'bali/index.html'),
         about: resolve(process.cwd(), 'about/index.html'),
       },
     },

@@ -2,6 +2,8 @@ import React, { useEffect } from 'react';
 import { ArrowLeft, MapPinned } from 'lucide-react';
 import { DirectoryHubPage } from './pages/DirectoryHubPage';
 import { JapanPage } from './pages/JapanPage';
+import { VietnamPage } from './pages/VietnamPage';
+import { BaliPage } from './pages/BaliPage';
 import { AboutPage } from './pages/AboutPage';
 
 const SITE_ORIGIN = 'https://travelpromotion.tipspedia.kr';
@@ -21,6 +23,16 @@ const PAGE_META = {
     title: '일본 여행 특가·항공권·숙소 할인 | 여행할인백과',
     description: '도쿄·오사카·후쿠오카 숙소와 유니버설 스튜디오 재팬 입장권을 살펴보고 트립닷컴 일본 항공권을 검색하세요.',
     canonicalPath: '/japan/',
+  },
+  '/vietnam': {
+    title: '베트남 다낭·하노이 여행 가이드·항공권 검색 | 여행할인백과',
+    description: '다낭·하노이 인기 볼거리와 무비자 체류·환전·유심 준비정보를 확인하고 트립닷컴 베트남 항공권을 검색하세요.',
+    canonicalPath: '/vietnam/',
+  },
+  '/bali': {
+    title: '발리 여행 가이드·항공권 검색 | 여행할인백과',
+    description: '우붓·울루와뚜·스미냑 인기 볼거리와 도착비자(VOA) 준비정보를 확인하고 트립닷컴 발리 항공권을 검색하세요.',
+    canonicalPath: '/bali/',
   },
   '/about': {
     title: '정보 운영 원칙 | 여행할인백과',
@@ -80,6 +92,8 @@ export const App: React.FC = () => {
 
   if (path === '/') return <DirectoryHubPage />;
   if (path === '/japan') return <JapanPage />;
+  if (path === '/vietnam') return <VietnamPage />;
+  if (path === '/bali') return <BaliPage />;
   if (path === '/about') return <AboutPage />;
   return <NotFoundPage />;
 };

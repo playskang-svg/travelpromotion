@@ -1,6 +1,7 @@
 import React from 'react';
 import { X, Plane, MapPin, Bell, Heart, TicketPercent, BookOpen, Building2 } from 'lucide-react';
 import { RELATED_SITES } from '../data/sites';
+import { NAV_GROUPS } from '../data/navGroups';
 
 interface MobileDrawerProps {
   isOpen: boolean;
@@ -9,6 +10,8 @@ interface MobileDrawerProps {
   likedCount: number;
   dealCount: number;
   onScrollToLikes: () => void;
+  /** 찜 목록은 상품(딜)이 있는 페이지에서만 의미가 있어 가이드형 페이지에서는 숨긴다 */
+  showLikedButton?: boolean;
 }
 
 export const MobileDrawer: React.FC<MobileDrawerProps> = ({
@@ -18,6 +21,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
   likedCount,
   dealCount,
   onScrollToLikes,
+  showLikedButton = true,
 }) => {
   return (
     <>
@@ -46,25 +50,20 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
           </div>
 
           <div className="drawer-nav">
-            <div className="drawer-nav-group">
-              <span className="drawer-nav-group-title">
-                <Building2 size={14} /> 일본여행 할인코드
-              </span>
-              <div className="drawer-nav-sub">
-                <a href="/japan/?cat=tokyo#promotions" className="drawer-nav-item" onClick={onClose}>
-                  <span>도쿄 숙소 할인코드</span>
-                </a>
-                <a href="/japan/?cat=osaka#promotions" className="drawer-nav-item" onClick={onClose}>
-                  <span>오사카 숙소 할인코드</span>
-                </a>
-                <a href="/japan/?cat=fukuoka#promotions" className="drawer-nav-item" onClick={onClose}>
-                  <span>후쿠오카 숙소 할인코드</span>
-                </a>
-                <a href="/japan/?cat=ticket#promotions" className="drawer-nav-item" onClick={onClose}>
-                  <span>유니버설 스튜디오 입장권</span>
-                </a>
+            {NAV_GROUPS.map((group) => (
+              <div className="drawer-nav-group" key={group.key}>
+                <span className="drawer-nav-group-title">
+                  <Building2 size={14} /> {group.label}
+                </span>
+                <div className="drawer-nav-sub">
+                  {group.items.map((item) => (
+                    <a href={item.href} className="drawer-nav-item" onClick={onClose} key={item.href}>
+                      <span>{item.label}</span>
+                    </a>
+                  ))}
+                </div>
               </div>
-            </div>
+            ))}
 
             <a
               href="#search-widget"
@@ -88,17 +87,19 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
               <TicketPercent size={18} color="#a855f7" />
               <span>여행 할인쿠폰</span>
             </a>
-            <button
-              className="drawer-nav-item"
-              style={{ width: '100%', border: 'none', cursor: 'pointer', textAlign: 'left' }}
-              onClick={() => {
-                onClose();
-                onScrollToLikes();
-              }}
-            >
-              <Heart size={18} color="#ef4444" />
-              <span>내가 찜한 특가 ({likedCount}개)</span>
-            </button>
+            {showLikedButton && (
+              <button
+                className="drawer-nav-item"
+                style={{ width: '100%', border: 'none', cursor: 'pointer', textAlign: 'left' }}
+                onClick={() => {
+                  onClose();
+                  onScrollToLikes();
+                }}
+              >
+                <Heart size={18} color="#ef4444" />
+                <span>내가 찜한 특가 ({likedCount}개)</span>
+              </button>
+            )}
           </div>
         </div>
 
@@ -114,9 +115,11 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
             <Bell size={16} />
             <span>특가 얼리버드 알림 받기</span>
           </button>
-          <div style={{ fontSize: '0.74rem', color: '#64748b', textAlign: 'center', marginTop: '12px' }}>
-            현재 등록된 여행 상품 {dealCount}개
-          </div>
+          {dealCount > 0 && (
+            <div style={{ fontSize: '0.74rem', color: '#64748b', textAlign: 'center', marginTop: '12px' }}>
+              현재 등록된 여행 상품 {dealCount}개
+            </div>
+          )}
         </div>
       </div>
     </>
