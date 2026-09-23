@@ -1,6 +1,7 @@
 import React from 'react';
 import { Plane, Menu, Bell, Tags, ChevronDown } from 'lucide-react';
 import { RELATED_SITES } from '../data/sites';
+import { NAV_GROUPS } from '../data/navGroups';
 
 interface NavbarProps {
   dealCount: number;
@@ -24,18 +25,24 @@ export const Navbar: React.FC<NavbarProps> = ({
         </a>
 
         <nav className="nav-links">
-          <details className="nav-item-group">
-            <summary className="nav-item nav-item-trigger">
-              일본여행 할인코드 <ChevronDown size={14} />
-            </summary>
-            <div className="nav-dropdown">
-              <a href="/japan/?cat=tokyo#promotions" className="nav-dropdown-item">도쿄 숙소 할인코드</a>
-              <a href="/japan/?cat=osaka#promotions" className="nav-dropdown-item">오사카 숙소 할인코드</a>
-              <a href="/japan/?cat=fukuoka#promotions" className="nav-dropdown-item">후쿠오카 숙소 할인코드</a>
-              <a href="/japan/?cat=ticket#promotions" className="nav-dropdown-item">유니버설 스튜디오 입장권</a>
-              <a href="/japan/#promotions" className="nav-dropdown-item nav-dropdown-all">전체 보기</a>
-            </div>
-          </details>
+          {NAV_GROUPS.map((group) => (
+            <details className="nav-item-group" key={group.key}>
+              <summary className="nav-item nav-item-trigger">
+                {group.label} <ChevronDown size={14} />
+              </summary>
+              <div className="nav-dropdown">
+                {group.items.map((item) => (
+                  <a
+                    href={item.href}
+                    className={`nav-dropdown-item${item.label === '전체 보기' ? ' nav-dropdown-all' : ''}`}
+                    key={item.href}
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </div>
+            </details>
+          ))}
           <a href="#search-widget" className="nav-item">항공권 할인</a>
           <a href="/#travel-tips" className="nav-item">여행 준비정보</a>
           <a
@@ -49,10 +56,12 @@ export const Navbar: React.FC<NavbarProps> = ({
         </nav>
 
         <div className="nav-actions">
-          <div className="deal-count-pill" aria-label={`현재 등록된 여행 상품 ${dealCount}개`}>
-            <Tags size={14} />
-            <span>등록 특가 {dealCount}개</span>
-          </div>
+          {dealCount > 0 && (
+            <div className="deal-count-pill" aria-label={`현재 등록된 여행 상품 ${dealCount}개`}>
+              <Tags size={14} />
+              <span>등록 특가 {dealCount}개</span>
+            </div>
+          )}
 
           <button
             className="btn-primary-gradient"

@@ -209,18 +209,19 @@ body {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 20px;
 }
 
 .nav-item {
   color: var(--text-muted);
   text-decoration: none;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 500;
   transition: all 0.2s;
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
 }
 
 .nav-item:hover {
@@ -242,6 +243,7 @@ body {
   gap: 4px;
   cursor: pointer;
   list-style: none;
+  white-space: nowrap;
 }
 
 .nav-item-trigger::-webkit-details-marker {
@@ -309,6 +311,7 @@ body {
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--accent-amber);
+  white-space: nowrap;
 }
 
 .btn-primary-gradient {
@@ -471,7 +474,10 @@ body {
   align-items: center;
 }
 
-@media (max-width: 768px) {
+/* 국가별 메가메뉴가 늘어나며 일반 데스크톱 폭(768px)에서는 더 이상 한 줄에 들어가지 않아,
+   이 헤더(Navbar)의 전환 폭을 태블릿 가로 폭까지 넓힌다. 허브 페이지 헤더는 별도로
+   overflow-x 가로 스크롤 방식을 쓰므로(.directory-main-nav, 900px 기준) 영향받지 않는다. */
+@media (max-width: 1010px) {
   .nav-links { display: none; }
   .mobile-menu-btn { display: flex; }
   .mobile-bottom-nav { display: flex; }

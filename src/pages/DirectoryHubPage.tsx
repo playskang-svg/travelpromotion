@@ -18,6 +18,7 @@ import {
   getDirectoryLinkedDealCount,
 } from '../data/directories';
 import { RELATED_SITES } from '../data/sites';
+import { NAV_GROUPS } from '../data/navGroups';
 import { ROOT_FAQS } from '../data/seo';
 import { FaqSection } from '../components/FaqSection';
 import { TravelTipsSection } from '../components/TravelTipsSection';
@@ -85,19 +86,27 @@ export const DirectoryHubPage: React.FC = () => {
 
           <nav className="directory-main-nav" aria-label="여행할인백과 주요 메뉴">
             {/* 가로 스크롤 바(overflow-x) 안에서는 드롭다운이 잘려 보이지 않아, 데스크톱엔 드롭다운을 · 모바일 스크롤 바엔 단일 링크를 보인다 */}
-            <details className="nav-item-group nav-item-group-desktop">
-              <summary className="nav-item-trigger">
-                일본여행 할인코드 <ChevronDown size={14} />
-              </summary>
-              <div className="nav-dropdown">
-                <a href="/japan/?cat=tokyo#promotions" className="nav-dropdown-item">도쿄 숙소 할인코드</a>
-                <a href="/japan/?cat=osaka#promotions" className="nav-dropdown-item">오사카 숙소 할인코드</a>
-                <a href="/japan/?cat=fukuoka#promotions" className="nav-dropdown-item">후쿠오카 숙소 할인코드</a>
-                <a href="/japan/?cat=ticket#promotions" className="nav-dropdown-item">유니버설 스튜디오 입장권</a>
-                <a href="/japan/#promotions" className="nav-dropdown-item nav-dropdown-all">전체 보기</a>
-              </div>
-            </details>
-            <a href="/japan/#promotions" className="nav-item-group-mobile">일본여행 할인코드</a>
+            {NAV_GROUPS.map((group) => (
+              <details className="nav-item-group nav-item-group-desktop" key={group.key}>
+                <summary className="nav-item-trigger">
+                  {group.label} <ChevronDown size={14} />
+                </summary>
+                <div className="nav-dropdown">
+                  {group.items.map((item) => (
+                    <a
+                      href={item.href}
+                      className={`nav-dropdown-item${item.label === '전체 보기' ? ' nav-dropdown-all' : ''}`}
+                      key={item.href}
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </div>
+              </details>
+            ))}
+            {NAV_GROUPS.map((group) => (
+              <a href={group.items[0].href} className="nav-item-group-mobile" key={group.key}>{group.label}</a>
+            ))}
             <a href="/japan/#search-widget">항공권 할인</a>
             <a href="#travel-tips">여행 준비정보</a>
             <a href="#latest-directory-heading">여행지 전체</a>
@@ -215,8 +224,14 @@ export const DirectoryHubPage: React.FC = () => {
 
                       <div className="directory-card-footer">
                         <div className="directory-card-counts">
-                          <span>등록 상품 <strong>{dealCount}개</strong></span>
-                          <span>제휴 연결 <strong>{linkedDealCount}개</strong></span>
+                          {dealCount > 0 ? (
+                            <>
+                              <span>등록 상품 <strong>{dealCount}개</strong></span>
+                              <span>제휴 연결 <strong>{linkedDealCount}개</strong></span>
+                            </>
+                          ) : (
+                            <span>여행 가이드 · 항공권 검색 제공 중</span>
+                          )}
                         </div>
                         <a className="directory-detail-link" href={directory.path}>
                           자세히 보기 <ArrowRight size={18} />

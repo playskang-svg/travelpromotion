@@ -22,6 +22,8 @@ const AIRPORTS = [
   { code: 'SPK', label: '삿포로' },
   { code: 'OKA', label: '오키나와' },
   { code: 'DAD', label: '다낭' },
+  { code: 'HAN', label: '하노이' },
+  { code: 'DPS', label: '발리(덴파사르)' },
   { code: 'BKK', label: '방콕' },
   { code: 'HKG', label: '홍콩' },
   { code: 'TPE', label: '타이베이' },
@@ -34,6 +36,9 @@ const POPULAR_ROUTES = [
   { label: '서울 → 오사카', origin: 'SEL', destination: 'OSA' },
   { label: '서울 → 후쿠오카', origin: 'SEL', destination: 'FUK' },
   { label: '부산 → 도쿄', origin: 'PUS', destination: 'TYO' },
+  { label: '서울 → 다낭', origin: 'SEL', destination: 'DAD' },
+  { label: '서울 → 하노이', origin: 'SEL', destination: 'HAN' },
+  { label: '서울 → 발리', origin: 'SEL', destination: 'DPS' },
 ] as const;
 
 const formatLocalDate = (date: Date) => {
