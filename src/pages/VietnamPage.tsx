@@ -1,8 +1,10 @@
 import React, { useCallback, useState } from 'react';
 import {
+  ArrowRight,
   BadgeCheck,
   ChevronRight,
   CreditCard,
+  ExternalLink,
   Globe2,
   MapPin,
   Plane,
@@ -19,6 +21,7 @@ import { Toast, ToastMessage } from '../components/Toast';
 import { FaqSection } from '../components/FaqSection';
 import { TravelTipsSection } from '../components/TravelTipsSection';
 import { VIETNAM_FAQS } from '../data/seo';
+import { RELATED_SITES } from '../data/sites';
 
 // Da Nang Ba Na Hills 골든브릿지. 원본: https://unsplash.com/photos/a-bridge-over-a-river-WRvasYD88eM (Simon Van Rompaey)
 const HERO_IMAGE = 'https://images.unsplash.com/photo-1663684591502-93887202a863?auto=format&fit=crop&w=1600&q=75';
@@ -37,22 +40,73 @@ const VIETNAM_PREP_TIPS = [
   'travel-insurance-flight-delay',
 ];
 
+// 구글맵 검색 링크. 특정 상품(호텔·투어) 딥링크는 세시간전 스튜디오에서 실제 발급한
+// 링크가 생기기 전까지 걸지 않는다 — 대신 위치 확인이 실제로 되는 곳으로 연결한다.
+const mapsUrl = (query: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+
+const VIETNAM_QUICK_FACTS = [
+  {
+    icon: BadgeCheck,
+    keywords: '무비자 · 전자사증',
+    title: '무비자 45일, 전자사증은 최대 90일',
+    description:
+      '주베트남 대한민국대사관 공지에 따라 2023년 8월 15일부터 한국 여권 소지자의 무비자 체류기간이 45일로 확대되었습니다(여권 잔여 유효기간 6개월 이상 필요). 무비자 입국 후에는 연장이 안 되며, 더 길게 머물 계획이면 전자사증(최대 90일 복수)을 출국 전에 미리 받아야 합니다.',
+    href: 'https://overseas.mofa.go.kr/vn-ko/brd/m_2203/view.do?seq=1345773&page=1',
+    linkLabel: '대사관 공지 원문 보기',
+    external: true,
+  },
+  {
+    icon: CreditCard,
+    keywords: '환전 · 통화',
+    title: '화폐 단위는 동(VND)',
+    description:
+      '환율은 실시간으로 변동해 정확한 금액은 환전 시점에 확인해야 합니다. 동 금액에서 0을 하나 빼고 반으로 나누면 원화 환산치에 대략 가깝습니다. 다낭·하노이 시내 환전소가 공항보다 유리한 경우가 많습니다.',
+    href: 'https://wise.com/us/currency-converter/vnd-to-krw-rate',
+    linkLabel: '실시간 환율 계산기',
+    external: true,
+  },
+  {
+    icon: Smartphone,
+    keywords: '유심 · 이심',
+    title: '현지 유심 또는 이심(eSIM)',
+    description:
+      '공항·시내 대리점에서 현지 유심을 구매하거나, 출국 전 이심을 미리 설치해 도착 즉시 데이터를 쓸 수 있습니다. 기종별 지원 여부와 설치 순서는 이심 가이드에서 확인하세요.',
+    href: `${RELATED_SITES.travelCouponTips}/overseas-esim-guide`,
+    linkLabel: '이심 설치 가이드 보기',
+    external: true,
+  },
+  {
+    icon: Plane,
+    keywords: '항공 · 직항',
+    title: '다낭은 지방공항 직항 노선도 있음',
+    description:
+      '다낭은 인천 외에 부산(김해)·대구에서도 직항이 있습니다. 하노이는 인천발 직항으로 검색할 수 있습니다. 원하는 출발지·날짜로 바로 검색해보세요.',
+    href: '#search-widget',
+    linkLabel: '항공권 검색으로 이동',
+    external: false,
+  },
+];
+
 const DANANG_ATTRACTIONS = [
   {
     title: '바나힐 · 골든브릿지',
     description: '케이블카로 오르는 산 정상 테마파크. 거대한 손 조형물이 떠받치는 골든브릿지(Cầu Vàng)로 유명합니다.',
+    map: 'Ba Na Hills Golden Bridge Da Nang Vietnam',
   },
   {
     title: '오행산(마블마운틴)',
     description: '다낭 시내 근교의 대리석 산으로, 동굴 사원과 전망대를 오르며 다낭 해안선을 내려다볼 수 있습니다.',
+    map: 'Marble Mountains Da Nang Vietnam',
   },
   {
     title: '미케비치',
     description: '다낭 시내에서 가까운 대표 해변으로, 숙소 밀집 지역과 도보로 이어져 접근이 편합니다.',
+    map: 'My Khe Beach Da Nang Vietnam',
   },
   {
     title: '용다리(드래곤브릿지)',
     description: '한강(Sông Hàn)을 가로지르는 다낭 대표 랜드마크 다리로, 주말 밤 불쇼 이벤트가 진행되기도 합니다.',
+    map: 'Dragon Bridge Da Nang Vietnam',
   },
 ];
 
@@ -60,18 +114,22 @@ const HANOI_ATTRACTIONS = [
   {
     title: '호안끼엠 호수 · 구시가지',
     description: '하노이 중심부의 호수와 그 주변 "36거리"로 불리는 옛 시가지 골목을 걸어서 둘러볼 수 있습니다.',
+    map: 'Hoan Kiem Lake Old Quarter Hanoi Vietnam',
   },
   {
     title: '문묘(반미엣, Văn Miếu)',
     description: '베트남 최초의 국립대학이자 공자를 모신 사당으로, 하노이의 대표적인 역사 유적입니다.',
+    map: 'Temple of Literature Hanoi Vietnam',
   },
   {
     title: '하노이 오페라하우스 일대',
     description: '프랑스 식민지 시기 건축이 남아 있는 지역으로, 구시가지와 함께 도보 여행 코스로 자주 묶입니다.',
+    map: 'Hanoi Opera House Vietnam',
   },
   {
     title: '하롱베이 데이투어 거점',
     description: '하노이는 유네스코 세계자연유산 하롱베이로 떠나는 당일·1박 투어의 출발 거점으로 많이 이용됩니다.',
+    map: 'Ha Long Bay Vietnam',
   },
 ];
 
@@ -183,47 +241,25 @@ export const VietnamPage: React.FC = () => {
             </div>
 
             <div className="information-category-grid">
-              <div className="information-category-card">
-                <span className="information-category-icon"><BadgeCheck size={22} /></span>
-                <span className="information-category-keywords">무비자 · 전자사증</span>
-                <strong>무비자 45일, 전자사증은 최대 90일</strong>
-                <p>
-                  주베트남 대한민국대사관 공지에 따라 2023년 8월 15일부터 한국 여권 소지자의 무비자 체류기간이
-                  45일로 확대되었습니다(여권 잔여 유효기간 6개월 이상 필요). 무비자 입국 후에는 연장이 안 되며,
-                  더 길게 머물 계획이면 전자사증(최대 90일 복수)을 출국 전에 미리 받아야 합니다.
-                </p>
-              </div>
-
-              <div className="information-category-card">
-                <span className="information-category-icon"><CreditCard size={22} /></span>
-                <span className="information-category-keywords">환전 · 통화</span>
-                <strong>화폐 단위는 동(VND)</strong>
-                <p>
-                  환율은 실시간으로 변동해 정확한 금액은 환전 시점에 확인해야 합니다. 동 금액에서 0을 하나 빼고
-                  반으로 나누면 원화 환산치에 대략 가깝습니다. 다낭·하노이 시내 환전소가 공항보다 유리한 경우가
-                  많습니다.
-                </p>
-              </div>
-
-              <div className="information-category-card">
-                <span className="information-category-icon"><Smartphone size={22} /></span>
-                <span className="information-category-keywords">유심 · 이심</span>
-                <strong>현지 유심 또는 이심(eSIM)</strong>
-                <p>
-                  공항·시내 대리점에서 현지 유심을 구매하거나, 출국 전 이심을 미리 설치해 도착 즉시 데이터를 쓸 수
-                  있습니다. 기종별 설정 방법은 아래 여행 준비정보에서 확인하세요.
-                </p>
-              </div>
-
-              <div className="information-category-card">
-                <span className="information-category-icon"><Plane size={22} /></span>
-                <span className="information-category-keywords">항공 · 직항</span>
-                <strong>다낭은 지방공항 직항 노선도 있음</strong>
-                <p>
-                  다낭은 인천 외에 부산(김해)·대구에서도 직항이 있습니다. 하노이는 인천발 직항으로 검색할 수
-                  있습니다. 위 검색창에서 원하는 출발지·날짜로 바로 확인하세요.
-                </p>
-              </div>
+              {VIETNAM_QUICK_FACTS.map((fact) => {
+                const Icon = fact.icon;
+                return (
+                  <a
+                    className="information-category-card"
+                    href={fact.href}
+                    key={fact.title}
+                    {...(fact.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  >
+                    <span className="information-category-icon"><Icon size={22} /></span>
+                    <span className="information-category-keywords">{fact.keywords}</span>
+                    <strong>{fact.title}</strong>
+                    <p>{fact.description}</p>
+                    <span className="information-category-link">
+                      {fact.linkLabel} {fact.external ? <ExternalLink size={15} /> : <ArrowRight size={15} />}
+                    </span>
+                  </a>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -240,12 +276,21 @@ export const VietnamPage: React.FC = () => {
 
             <div className="information-category-grid">
               {DANANG_ATTRACTIONS.map((item) => (
-                <div className="information-category-card" key={item.title}>
+                <a
+                  className="information-category-card"
+                  href={mapsUrl(item.map)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  key={item.title}
+                >
                   <span className="information-category-icon"><MapPin size={22} /></span>
                   <span className="information-category-keywords">다낭</span>
                   <strong>{item.title}</strong>
                   <p>{item.description}</p>
-                </div>
+                  <span className="information-category-link">
+                    지도에서 위치 보기 <ExternalLink size={15} />
+                  </span>
+                </a>
               ))}
             </div>
           </div>
@@ -263,12 +308,21 @@ export const VietnamPage: React.FC = () => {
 
             <div className="information-category-grid">
               {HANOI_ATTRACTIONS.map((item) => (
-                <div className="information-category-card" key={item.title}>
+                <a
+                  className="information-category-card"
+                  href={mapsUrl(item.map)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  key={item.title}
+                >
                   <span className="information-category-icon"><MapPin size={22} /></span>
                   <span className="information-category-keywords">하노이</span>
                   <strong>{item.title}</strong>
                   <p>{item.description}</p>
-                </div>
+                  <span className="information-category-link">
+                    지도에서 위치 보기 <ExternalLink size={15} />
+                  </span>
+                </a>
               ))}
             </div>
           </div>

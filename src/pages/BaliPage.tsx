@@ -1,8 +1,10 @@
 import React, { useCallback, useState } from 'react';
 import {
+  ArrowRight,
   BadgeCheck,
   ChevronRight,
   CreditCard,
+  ExternalLink,
   Globe2,
   MapPin,
   Plane,
@@ -19,6 +21,7 @@ import { Toast, ToastMessage } from '../components/Toast';
 import { FaqSection } from '../components/FaqSection';
 import { TravelTipsSection } from '../components/TravelTipsSection';
 import { BALI_FAQS } from '../data/seo';
+import { RELATED_SITES } from '../data/sites';
 
 const HERO_IMAGE = '/assets/resort-bali.jpg';
 
@@ -35,18 +38,68 @@ const BALI_PREP_TIPS = [
   'travel-insurance-flight-delay',
 ];
 
+// 구글맵 검색 링크. 특정 상품(호텔·투어) 딥링크는 세시간전 스튜디오에서 실제 발급한
+// 링크가 생기기 전까지 걸지 않는다 — 대신 위치 확인이 실제로 되는 곳으로 연결한다.
+const mapsUrl = (query: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+
+const BALI_QUICK_FACTS = [
+  {
+    icon: BadgeCheck,
+    keywords: '도착비자 · e-VOA',
+    title: '한국은 무비자 대상국이 아님',
+    description:
+      '한국 국적자는 인도네시아 무비자 대상이 아니며, 관광 목적이라도 도착비자(VOA) 또는 전자도착비자(e-VOA)가 필요합니다. 최초 체류기간은 30일이며, 만료 전 현지에서 1회 연장하면 최대 60일까지 머물 수 있습니다.',
+    href: 'https://kr.trip.com/guide/info/indonesia-entry-visa.html',
+    linkLabel: '비자 발급 방법 자세히 보기',
+    external: true,
+  },
+  {
+    icon: CreditCard,
+    keywords: '환전 · 통화',
+    title: '화폐 단위는 루피아(IDR)',
+    description:
+      '루피아는 자릿수가 커서(예: 100,000루피아 단위) 결제·환전 시 0의 개수를 헷갈리기 쉽습니다. 결제 전 금액 표시를 한 번 더 확인하는 습관이 필요합니다.',
+    href: 'https://wise.com/us/currency-converter/idr-to-krw-rate',
+    linkLabel: '실시간 환율 계산기',
+    external: true,
+  },
+  {
+    icon: Smartphone,
+    keywords: '유심 · 이심',
+    title: '공항·시내에서 유심 구매 가능',
+    description:
+      '응우라라이 국제공항이나 시내 통신사 대리점에서 현지 유심을 구매할 수 있고, 이심 지원 기종이라면 출국 전 미리 설치해 두면 도착 즉시 데이터를 쓸 수 있습니다.',
+    href: `${RELATED_SITES.travelCouponTips}/overseas-esim-guide`,
+    linkLabel: '이심 설치 가이드 보기',
+    external: true,
+  },
+  {
+    icon: Plane,
+    keywords: '항공 · 직항',
+    title: '인천-발리 직항 노선 있음',
+    description:
+      '대한항공·제주항공 등이 인천-발리(응우라라이 국제공항, DPS) 직항을 운항합니다. 비행시간은 편도 약 7시간 안팎입니다. 원하는 날짜로 바로 검색해보세요.',
+    href: '#search-widget',
+    linkLabel: '항공권 검색으로 이동',
+    external: false,
+  },
+];
+
 const UBUD_ATTRACTIONS = [
   {
     title: '테갈랄랑 라이스테라스',
     description: '우붓 북쪽의 계단식 논 경관으로, 발리를 대표하는 사진 명소 중 하나입니다.',
+    map: 'Tegalalang Rice Terrace Ubud Bali',
   },
   {
     title: '우붓 몽키 포레스트',
     description: '야생 원숭이가 서식하는 숲 보호구역으로, 힌두 사원과 함께 산책로가 조성되어 있습니다.',
+    map: 'Sacred Monkey Forest Sanctuary Ubud Bali',
   },
   {
     title: '우붓 왕궁 · 시장',
     description: '전통 건축을 볼 수 있는 왕궁과 그 앞 재래시장, 공예품 거리가 이어집니다.',
+    map: 'Ubud Palace Bali',
   },
 ];
 
@@ -54,10 +107,12 @@ const ULUWATU_ATTRACTIONS = [
   {
     title: '울루와뚜 사원',
     description: '해안 절벽 위에 세워진 힌두 사원으로, 저녁 께짝(Kecak) 댄스 공연과 선셋 명소로 유명합니다.',
+    map: 'Uluwatu Temple Bali',
   },
   {
     title: '짐바란 해산물 디너',
     description: '백사장 위 좌석에서 즐기는 해산물 디너로 잘 알려진 해변 지역입니다.',
+    map: 'Jimbaran Beach Bali',
   },
 ];
 
@@ -65,10 +120,12 @@ const SEMINYAK_ATTRACTIONS = [
   {
     title: '스미냑 해변',
     description: '고급 리조트와 비치클럽이 모여 있는 해변으로, 선셋 시간대에 특히 붐빕니다.',
+    map: 'Seminyak Beach Bali',
   },
   {
     title: '쿠타 해변',
     description: '서핑 스팟과 번화한 상권으로 잘 알려진 발리 남부 대표 해변입니다.',
+    map: 'Kuta Beach Bali',
   },
 ];
 
@@ -180,47 +237,25 @@ export const BaliPage: React.FC = () => {
             </div>
 
             <div className="information-category-grid">
-              <div className="information-category-card">
-                <span className="information-category-icon"><BadgeCheck size={22} /></span>
-                <span className="information-category-keywords">도착비자 · e-VOA</span>
-                <strong>한국은 무비자 대상국이 아님</strong>
-                <p>
-                  한국 국적자는 인도네시아 무비자 대상이 아니며, 관광 목적이라도 도착비자(VOA) 또는 전자도착비자
-                  (e-VOA)가 필요합니다. 수수료는 인도네시아 루피아(IDR) 기준으로 변동될 수 있어 발급 시점에 다시
-                  확인해야 합니다. 최초 체류기간은 30일이며, 만료 전 현지에서 1회 연장하면 최대 60일까지 머물 수
-                  있습니다.
-                </p>
-              </div>
-
-              <div className="information-category-card">
-                <span className="information-category-icon"><CreditCard size={22} /></span>
-                <span className="information-category-keywords">환전 · 통화</span>
-                <strong>화폐 단위는 루피아(IDR)</strong>
-                <p>
-                  루피아는 자릿수가 커서(예: 100,000루피아 단위) 결제·환전 시 0의 개수를 헷갈리기 쉽습니다.
-                  결제 전 금액 표시를 한 번 더 확인하는 습관이 필요합니다.
-                </p>
-              </div>
-
-              <div className="information-category-card">
-                <span className="information-category-icon"><Smartphone size={22} /></span>
-                <span className="information-category-keywords">유심 · 이심</span>
-                <strong>공항·시내에서 유심 구매 가능</strong>
-                <p>
-                  응우라라이 국제공항이나 시내 통신사 대리점에서 현지 유심을 구매할 수 있고, 이심 지원 기종이라면
-                  출국 전 미리 설치해 두면 도착 즉시 데이터를 쓸 수 있습니다.
-                </p>
-              </div>
-
-              <div className="information-category-card">
-                <span className="information-category-icon"><Plane size={22} /></span>
-                <span className="information-category-keywords">항공 · 직항</span>
-                <strong>인천-발리 직항 노선 있음</strong>
-                <p>
-                  대한항공·제주항공 등이 인천-발리(응우라라이 국제공항, DPS) 직항을 운항합니다. 비행시간은 편도
-                  약 7시간 안팎입니다. 위 검색창에서 원하는 날짜로 바로 확인하세요.
-                </p>
-              </div>
+              {BALI_QUICK_FACTS.map((fact) => {
+                const Icon = fact.icon;
+                return (
+                  <a
+                    className="information-category-card"
+                    href={fact.href}
+                    key={fact.title}
+                    {...(fact.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  >
+                    <span className="information-category-icon"><Icon size={22} /></span>
+                    <span className="information-category-keywords">{fact.keywords}</span>
+                    <strong>{fact.title}</strong>
+                    <p>{fact.description}</p>
+                    <span className="information-category-link">
+                      {fact.linkLabel} {fact.external ? <ExternalLink size={15} /> : <ArrowRight size={15} />}
+                    </span>
+                  </a>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -237,12 +272,21 @@ export const BaliPage: React.FC = () => {
 
             <div className="information-category-grid">
               {UBUD_ATTRACTIONS.map((item) => (
-                <div className="information-category-card" key={item.title}>
+                <a
+                  className="information-category-card"
+                  href={mapsUrl(item.map)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  key={item.title}
+                >
                   <span className="information-category-icon"><MapPin size={22} /></span>
                   <span className="information-category-keywords">우붓</span>
                   <strong>{item.title}</strong>
                   <p>{item.description}</p>
-                </div>
+                  <span className="information-category-link">
+                    지도에서 위치 보기 <ExternalLink size={15} />
+                  </span>
+                </a>
               ))}
             </div>
           </div>
@@ -260,12 +304,21 @@ export const BaliPage: React.FC = () => {
 
             <div className="information-category-grid">
               {ULUWATU_ATTRACTIONS.map((item) => (
-                <div className="information-category-card" key={item.title}>
+                <a
+                  className="information-category-card"
+                  href={mapsUrl(item.map)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  key={item.title}
+                >
                   <span className="information-category-icon"><MapPin size={22} /></span>
                   <span className="information-category-keywords">울루와뚜</span>
                   <strong>{item.title}</strong>
                   <p>{item.description}</p>
-                </div>
+                  <span className="information-category-link">
+                    지도에서 위치 보기 <ExternalLink size={15} />
+                  </span>
+                </a>
               ))}
             </div>
           </div>
@@ -283,12 +336,21 @@ export const BaliPage: React.FC = () => {
 
             <div className="information-category-grid">
               {SEMINYAK_ATTRACTIONS.map((item) => (
-                <div className="information-category-card" key={item.title}>
+                <a
+                  className="information-category-card"
+                  href={mapsUrl(item.map)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  key={item.title}
+                >
                   <span className="information-category-icon"><MapPin size={22} /></span>
                   <span className="information-category-keywords">스미냑·쿠타</span>
                   <strong>{item.title}</strong>
                   <p>{item.description}</p>
-                </div>
+                  <span className="information-category-link">
+                    지도에서 위치 보기 <ExternalLink size={15} />
+                  </span>
+                </a>
               ))}
             </div>
           </div>
