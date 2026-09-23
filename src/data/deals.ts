@@ -8,6 +8,23 @@ const photo = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit
 
 export const PROMOTION_DEALS: Deal[] = [
   {
+    id: 'ritz-carlton-tokyo',
+    category: 'tokyo',
+    title: '더 리츠칼튼 도쿄',
+    location: '도쿄 미나토구 롯폰기',
+    country: '일본',
+    countryFlag: '🇯🇵',
+    image: '/assets/ritz_tokyo_hero.png',
+    inclusions: [
+      '도쿄 미드타운 타워 고층부에 있는 호텔',
+      '롯폰기 도쿄 미드타운 안, 롯폰기역 인근',
+      '요금·잔여 객실은 아고다에서 날짜별로 확인',
+    ],
+    highlightTag: '도쿄 프리미엄',
+    affiliateUrl: 'https://3ha.in/r/732906',
+    affiliatePartner: '아고다',
+  },
+  {
     id: 'hotel-gracery-shinjuku',
     category: 'tokyo',
     title: '호텔 그레이서리 신주쿠',
