@@ -4,6 +4,8 @@ import { DirectoryHubPage } from './pages/DirectoryHubPage';
 import { JapanPage } from './pages/JapanPage';
 import { VietnamPage } from './pages/VietnamPage';
 import { BaliPage } from './pages/BaliPage';
+import { HongKongPage } from './pages/HongKongPage';
+import { TaiwanPage } from './pages/TaiwanPage';
 import { AboutPage } from './pages/AboutPage';
 
 const SITE_ORIGIN = 'https://travelpromotion.tipspedia.kr';
@@ -33,6 +35,16 @@ const PAGE_META = {
     title: '발리 여행 가이드·항공권 검색 | 여행할인백과',
     description: '우붓·울루와뚜·스미냑 인기 볼거리와 도착비자(VOA) 준비정보를 확인하고 트립닷컴 발리 항공권을 검색하세요.',
     canonicalPath: '/bali/',
+  },
+  '/hongkong': {
+    title: '홍콩·마카오 여행 가이드·입국 준비·항공권 검색 | 여행할인백과',
+    description: '홍콩·마카오 인기 볼거리와 무비자 체류·입국신고서 폐지·옥토퍼스 카드 준비, 두 도시 이동 방법과 항공권 검색을 한곳에서 확인하세요.',
+    canonicalPath: '/hongkong/',
+  },
+  '/taiwan': {
+    title: '대만 타이베이 여행 가이드·입국신고·항공권 검색 | 여행할인백과',
+    description: '타이베이·지우펀·스펀 인기 볼거리와 무비자 90일·온라인 입국신고서(TWAC)·이지카드 준비정보, 대만 항공권 검색을 한곳에서 확인하세요.',
+    canonicalPath: '/taiwan/',
   },
   '/about': {
     title: '정보 운영 원칙 | 여행할인백과',
@@ -94,6 +106,8 @@ export const App: React.FC = () => {
   if (path === '/japan') return <JapanPage />;
   if (path === '/vietnam') return <VietnamPage />;
   if (path === '/bali') return <BaliPage />;
+  if (path === '/hongkong') return <HongKongPage />;
+  if (path === '/taiwan') return <TaiwanPage />;
   if (path === '/about') return <AboutPage />;
   return <NotFoundPage />;
 };
