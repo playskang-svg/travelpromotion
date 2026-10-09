@@ -18,6 +18,8 @@ export default defineConfig({
         japan: resolve(process.cwd(), 'japan/index.html'),
         vietnam: resolve(process.cwd(), 'vietnam/index.html'),
         bali: resolve(process.cwd(), 'bali/index.html'),
+        hongkong: resolve(process.cwd(), 'hongkong/index.html'),
+        taiwan: resolve(process.cwd(), 'taiwan/index.html'),
         about: resolve(process.cwd(), 'about/index.html'),
       },
     },
