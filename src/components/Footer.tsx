@@ -57,6 +57,9 @@ export const Footer: React.FC<FooterProps> = ({ deals }) => {
           <a href={RELATED_SITES.travelCoupon} target="_blank" rel="noopener noreferrer">
             여행 할인쿠폰 ↗
           </a>
+          <a href="https://japan.noluga.com/">일본여행 준비 가이드</a>
+          <a href="https://noluga.com/">놀러가 · 국내여행</a>
+          <a href="https://vpn.adbles.com/">해외여행 VPN 비교</a>
           <a href="/about/">정보 운영 원칙</a>
         </div>
       </div>
