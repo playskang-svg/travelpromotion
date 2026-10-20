@@ -24,7 +24,7 @@ import { VIETNAM_FAQS } from '../data/seo';
 import { RELATED_SITES } from '../data/sites';
 
 // Da Nang Ba Na Hills 골든브릿지. 원본: https://unsplash.com/photos/a-bridge-over-a-river-WRvasYD88eM (Simon Van Rompaey)
-const HERO_IMAGE = 'https://images.unsplash.com/photo-1663684591502-93887202a863?auto=format&fit=crop&w=1600&q=75';
+const HERO_IMAGE = '/assets/vietnam-danang.webp';
 
 const VIETNAM_PARTNERS = [
   { name: '트립닷컴 항공권', href: '#search-widget' },

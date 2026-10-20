@@ -45,7 +45,7 @@ export const DealCard: React.FC<DealCardProps> = ({
           loading="lazy"
           onError={(e) => {
             // fallback to local hero image if external fails
-            (e.target as HTMLImageElement).src = '/assets/hero-travel.jpg';
+            (e.target as HTMLImageElement).src = '/assets/hero-travel.webp';
           }}
         />
 

@@ -1,3 +1,25 @@
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/outfit/v15/QGYyz_MVcBeNP4NjuGObqx1XmO1I4TC1C4E.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/outfit/v15/QGYyz_MVcBeNP4NjuGObqx1XmO1I4e6yC4E.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/outfit/v15/QGYyz_MVcBeNP4NjuGObqx1XmO1I4deyC4E.ttf) format('truetype');
+}
+
 :root {
   --bg-main: #060912;
   --bg-surface: rgba(14, 21, 37, 0.7);
@@ -8,7 +30,7 @@
   --text-pure: #ffffff;
   --text-high: #f1f5f9;
   --text-muted: #94a3b8;
-  --text-dim: #64748b;
+  --text-dim: #94a3b8;
   --accent-gold: #f59e0b;
   --accent-amber: #fbbf24;
   --accent-orange: #f97316;
@@ -59,6 +81,8 @@ body {
 
 /* Ambient Background Lights */
 .ambient-layer {
+  contain: strict;
+  transform: translateZ(0);
   position: fixed;
   top: 0;
   left: 0;
@@ -72,7 +96,7 @@ body {
 .ambient-glow {
   position: absolute;
   border-radius: 50%;
-  filter: blur(140px);
+  filter: blur(60px); transform: translateZ(0); will-change: transform;
   opacity: 0.25;
 }
 
@@ -1399,6 +1423,8 @@ a.btn-reserve {
   gap: 12px;
   width: max-content;
   animation: partnerScroll 26s linear infinite;
+  will-change: transform;
+  transform: translateZ(0);
 }
 
 .partner-strip:hover .partner-track {
@@ -2090,7 +2116,7 @@ a.btn-reserve {
   inset: 0;
   background:
     linear-gradient(90deg, rgba(6, 9, 18, 0.98) 0%, rgba(6, 9, 18, 0.72) 60%, rgba(6, 9, 18, 0.96) 100%),
-    url('/assets/hero-travel.jpg') center 46% / cover no-repeat;
+    url('/assets/hero-travel.webp') center 46% / cover no-repeat;
   opacity: 0.5;
 }
 
@@ -3082,4 +3108,19 @@ a.btn-reserve {
   .travel-tip-card {
     min-height: 0;
   }
+}
+
+.directory-card-title-link { color: inherit; text-decoration: none; }
+.directory-card-title-link:hover { color: var(--accent-amber); }
+
+.directory-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
 }

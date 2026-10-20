@@ -34,7 +34,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 {group.items.map((item) => (
                   <a
                     href={item.href}
-                    className={`nav-dropdown-item${item.label === '전체 보기' ? ' nav-dropdown-all' : ''}`}
+                    className={`nav-dropdown-item${item.label.endsWith('전체 보기') ? ' nav-dropdown-all' : ''}`}
                     key={item.href}
                   >
                     {item.label}

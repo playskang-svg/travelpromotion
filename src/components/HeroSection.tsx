@@ -20,8 +20,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ children, deals }) => 
     <section className="hero-section" id="hero">
       <div className="hero-bg-wrapper">
         <img
-          src="/assets/hero-travel.jpg"
+          src="/assets/hero-travel.webp"
           alt="일본 여행지 풍경"
+          fetchPriority="high"
+          decoding="async"
+          width={640}
+          height={426}
           className="hero-bg-img"
         />
         <div className="hero-gradient-overlay"></div>

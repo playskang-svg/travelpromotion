@@ -20,7 +20,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { label: '오사카 숙소 할인코드', href: '/japan/?cat=osaka#promotions' },
       { label: '후쿠오카 숙소 할인코드', href: '/japan/?cat=fukuoka#promotions' },
       { label: '유니버설 스튜디오 입장권', href: '/japan/?cat=ticket#promotions' },
-      { label: '전체 보기', href: '/japan/#promotions' },
+      { label: '일본 특가 전체 보기', href: '/japan/#promotions' },
     ],
   },
   {
@@ -29,7 +29,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { label: '다낭 여행 가이드', href: '/vietnam/#danang' },
       { label: '하노이 여행 가이드', href: '/vietnam/#hanoi' },
-      { label: '전체 보기', href: '/vietnam/' },
+      { label: '베트남 가이드 전체 보기', href: '/vietnam/' },
     ],
   },
   {
@@ -39,7 +39,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { label: '우붓 여행 가이드', href: '/bali/#ubud' },
       { label: '울루와뚜·짐바란 가이드', href: '/bali/#uluwatu' },
       { label: '스미냑·쿠타 가이드', href: '/bali/#seminyak' },
-      { label: '전체 보기', href: '/bali/' },
+      { label: '발리 가이드 전체 보기', href: '/bali/' },
     ],
   },
 ];

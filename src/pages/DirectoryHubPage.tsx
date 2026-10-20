@@ -95,7 +95,7 @@ export const DirectoryHubPage: React.FC = () => {
                   {group.items.map((item) => (
                     <a
                       href={item.href}
-                      className={`nav-dropdown-item${item.label === '전체 보기' ? ' nav-dropdown-all' : ''}`}
+                      className={`nav-dropdown-item${item.label.endsWith('전체 보기') ? ' nav-dropdown-all' : ''}`}
                       key={item.href}
                     >
                       {item.label}
@@ -126,6 +126,16 @@ export const DirectoryHubPage: React.FC = () => {
 
       <main>
         <section className="directory-hero">
+          <img
+            src="/assets/hero-travel.webp"
+            alt=""
+            aria-hidden="true"
+            fetchPriority="high"
+            decoding="async"
+            width={640}
+            height={426}
+            className="directory-hero-bg"
+          />
           <div className="container directory-hero-grid">
             <div className="directory-hero-copy">
               <span className="directory-eyebrow"><Globe2 size={16} /> 여행 할인 정보 모음</span>
@@ -174,7 +184,7 @@ export const DirectoryHubPage: React.FC = () => {
                     <span className="information-category-keywords">{category.keywords}</span>
                     <strong>{category.title}</strong>
                     <p>{category.description}</p>
-                    <span className="information-category-link">관련 정보 보기 <ArrowRight size={16} /></span>
+                    <span className="information-category-link">{category.title} 관련 정보 보기 <ArrowRight size={16} /></span>
                   </a>
                 );
               })}
@@ -199,10 +209,17 @@ export const DirectoryHubPage: React.FC = () => {
 
                 return (
                   <article className="directory-card" key={directory.id}>
-                    <a className="directory-card-image" href={directory.path} aria-label={`${directory.title} 자세히 보기`}>
-                      <img src={directory.image} alt={`${directory.name} 여행 풍경`} />
-                      <span className="directory-card-rank">NEW {String(index + 1).padStart(2, '0')}</span>
-                      <span className={`directory-level-badge directory-level-${directory.level}`}>
+                    <a className="directory-card-image" href={directory.path} tabIndex={-1} aria-hidden="true">
+                      <img
+                        src={directory.image}
+                        alt={`${directory.title} (${directory.name} 여행 풍경)`}
+                        width={640}
+                        height={426}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span className="directory-card-rank" aria-hidden="true">NEW {String(index + 1).padStart(2, '0')}</span>
+                      <span className={`directory-level-badge directory-level-${directory.level}`} aria-hidden="true">
                         {directory.level === 'country' ? '국가' : '도시'}
                       </span>
                     </a>
@@ -213,7 +230,7 @@ export const DirectoryHubPage: React.FC = () => {
                         <span><FolderTree size={15} /> {directory.path}</span>
                       </div>
                       <span className="directory-card-eyebrow">{directory.eyebrow}</span>
-                      <h3>{directory.title}</h3>
+                      <h3><a href={directory.path} className="directory-card-title-link">{directory.title}</a></h3>
                       <p>{directory.summary}</p>
 
                       <div className="directory-destinations" aria-label={`${directory.name} 등록 여행지`}>
@@ -234,7 +251,7 @@ export const DirectoryHubPage: React.FC = () => {
                           )}
                         </div>
                         <a className="directory-detail-link" href={directory.path}>
-                          자세히 보기 <ArrowRight size={18} />
+                          {directory.name} 여행 정보 보기 <ArrowRight size={18} />
                         </a>
                       </div>
                     </div>

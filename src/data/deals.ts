@@ -4,8 +4,6 @@ import { Deal } from '../types';
 // 링크 원본: ~/dev/A-factory/japan-noluga-links-result.txt (AID 136206). 목적지 확인: 2026-09-11
 // 아고다 링크는 도시 코드(도쿄 5085 · 오사카 9590 · 후쿠오카 16527)까지 발급 기록과 일치.
 // 사진은 Unsplash 의 지역 사진이다 — 호텔 사진이 아니므로 alt·설명에 호텔 내부처럼 쓰지 않는다.
-const photo = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=75`;
-
 export const PROMOTION_DEALS: Deal[] = [
   {
     id: 'ritz-carlton-tokyo',
@@ -14,7 +12,7 @@ export const PROMOTION_DEALS: Deal[] = [
     location: '도쿄 미나토구 롯폰기',
     country: '일본',
     countryFlag: '🇯🇵',
-    image: '/assets/ritz_tokyo_hero.png',
+    image: '/assets/ritz_tokyo_hero.webp',
     inclusions: [
       '도쿄 미드타운 타워 고층부에 있는 호텔',
       '롯폰기 도쿄 미드타운 안, 롯폰기역 인근',
@@ -31,7 +29,7 @@ export const PROMOTION_DEALS: Deal[] = [
     location: '도쿄 신주쿠 가부키초',
     country: '일본',
     countryFlag: '🇯🇵',
-    image: photo('photo-1608875004752-2fdb6a39ba4c'),
+    image: '/assets/deal-shinjuku.webp',
     imageCredit: 'Marek Okon',
     inclusions: [
       '신주쿠 토호빌딩 안 호텔 — 8층 테라스의 고질라 헤드로 알려진 곳',
@@ -49,7 +47,7 @@ export const PROMOTION_DEALS: Deal[] = [
     location: '도쿄 시부야 마크시티',
     country: '일본',
     countryFlag: '🇯🇵',
-    image: photo('photo-1547448526-5e9d57fa28f7'),
+    image: '/assets/deal-shibuya.webp',
     imageCredit: 'Timo Volz',
     inclusions: [
       '시부야 마크시티 안 — 시부야역과 바로 연결',
@@ -67,7 +65,7 @@ export const PROMOTION_DEALS: Deal[] = [
     location: '오사카 유니버설 시티',
     country: '일본',
     countryFlag: '🇯🇵',
-    image: photo('photo-1718965909148-564c62389f54'),
+    image: '/assets/deal-usj-hotel.webp',
     imageCredit: 'Joshua Tsu',
     inclusions: [
       '유니버설 스튜디오 재팬 정문 앞, 유니버설 시티워크 인접',
@@ -85,7 +83,7 @@ export const PROMOTION_DEALS: Deal[] = [
     location: '오사카 우메다',
     country: '일본',
     countryFlag: '🇯🇵',
-    image: photo('photo-1547965255-b0040206de29'),
+    image: '/assets/deal-osaka-umeda.webp',
     imageCredit: 'Geejay Sabordo',
     inclusions: [
       '요도바시 우메다 타워 안 호텔',
@@ -103,7 +101,7 @@ export const PROMOTION_DEALS: Deal[] = [
     location: '후쿠오카 하카타',
     country: '일본',
     countryFlag: '🇯🇵',
-    image: photo('photo-1757482040351-27ac6fe0c7f6'),
+    image: '/assets/deal-fukuoka-hakata.webp',
     imageCredit: 'Kamaruld Salleh',
     inclusions: [
       'JR큐슈 호텔 계열',
@@ -121,7 +119,7 @@ export const PROMOTION_DEALS: Deal[] = [
     location: '오사카 유니버설 스튜디오 재팬',
     country: '일본',
     countryFlag: '🇯🇵',
-    image: photo('photo-1612404459571-ccef4b6588e7'),
+    image: '/assets/deal-usj-pass.webp',
     imageCredit: 'Roméo A.',
     inclusions: [
       'USJ 1일 입장권 — 방문 날짜를 골라 예약',

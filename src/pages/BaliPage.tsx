@@ -23,7 +23,7 @@ import { TravelTipsSection } from '../components/TravelTipsSection';
 import { BALI_FAQS } from '../data/seo';
 import { RELATED_SITES } from '../data/sites';
 
-const HERO_IMAGE = '/assets/resort-bali.jpg';
+const HERO_IMAGE = '/assets/resort-bali.webp';
 
 const BALI_PARTNERS = [
   { name: '트립닷컴 항공권', href: '#search-widget' },

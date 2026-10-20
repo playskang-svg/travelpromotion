@@ -1,12 +1,13 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, lazy, Suspense } from 'react';
 import { ArrowLeft, MapPinned } from 'lucide-react';
 import { DirectoryHubPage } from './pages/DirectoryHubPage';
-import { JapanPage } from './pages/JapanPage';
-import { VietnamPage } from './pages/VietnamPage';
-import { BaliPage } from './pages/BaliPage';
-import { HongKongPage } from './pages/HongKongPage';
-import { TaiwanPage } from './pages/TaiwanPage';
-import { AboutPage } from './pages/AboutPage';
+
+const JapanPage = lazy(() => import('./pages/JapanPage').then((m) => ({ default: m.JapanPage })));
+const VietnamPage = lazy(() => import('./pages/VietnamPage').then((m) => ({ default: m.VietnamPage })));
+const BaliPage = lazy(() => import('./pages/BaliPage').then((m) => ({ default: m.BaliPage })));
+const HongKongPage = lazy(() => import('./pages/HongKongPage').then((m) => ({ default: m.HongKongPage })));
+const TaiwanPage = lazy(() => import('./pages/TaiwanPage').then((m) => ({ default: m.TaiwanPage })));
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 
 const SITE_ORIGIN = 'https://travelpromotion.tipspedia.kr';
 
@@ -66,7 +67,7 @@ const useRouteMetadata = (path: string) => {
     document.querySelector<HTMLMetaElement>('meta[property="og:title"]')?.setAttribute('content', meta.title);
     document.querySelector<HTMLMetaElement>('meta[property="og:description"]')?.setAttribute('content', meta.description);
     document.querySelector<HTMLMetaElement>('meta[property="og:url"]')?.setAttribute('content', `${SITE_ORIGIN}${meta.canonicalPath}`);
-    document.querySelector<HTMLMetaElement>('meta[property="og:image"]')?.setAttribute('content', `${SITE_ORIGIN}/assets/hero-travel.jpg`);
+    document.querySelector<HTMLMetaElement>('meta[property="og:image"]')?.setAttribute('content', `${SITE_ORIGIN}/assets/hero-travel.webp`);
     document.querySelector<HTMLMetaElement>('meta[name="twitter:title"]')?.setAttribute('content', meta.title);
     document.querySelector<HTMLMetaElement>('meta[name="twitter:description"]')?.setAttribute('content', meta.description);
     document.querySelector<HTMLMetaElement>('meta[name="robots"]')?.setAttribute(
@@ -103,11 +104,20 @@ export const App: React.FC = () => {
   useRouteMetadata(path);
 
   if (path === '/') return <DirectoryHubPage />;
-  if (path === '/japan') return <JapanPage />;
-  if (path === '/vietnam') return <VietnamPage />;
-  if (path === '/bali') return <BaliPage />;
-  if (path === '/hongkong') return <HongKongPage />;
-  if (path === '/taiwan') return <TaiwanPage />;
-  if (path === '/about') return <AboutPage />;
-  return <NotFoundPage />;
+  return (
+    <Suspense fallback={null}>
+      {path === '/japan' && <JapanPage />}
+      {path === '/vietnam' && <VietnamPage />}
+      {path === '/bali' && <BaliPage />}
+      {path === '/hongkong' && <HongKongPage />}
+      {path === '/taiwan' && <TaiwanPage />}
+      {path === '/about' && <AboutPage />}
+      {path !== '/japan' &&
+        path !== '/vietnam' &&
+        path !== '/bali' &&
+        path !== '/hongkong' &&
+        path !== '/taiwan' &&
+        path !== '/about' && <NotFoundPage />}
+    </Suspense>
+  );
 };
