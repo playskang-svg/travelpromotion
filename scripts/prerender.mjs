@@ -13,7 +13,7 @@ const PAGES = [
     distHtml: path.resolve(DIST_DIR, 'index.html'),
     modulePath: '/src/pages/DirectoryHubPage.tsx',
     componentName: 'DirectoryHubPage',
-    heroImage: '/assets/hero-travel.webp',
+    heroImage: null,
   },
   {
     name: 'japan',
@@ -124,10 +124,12 @@ async function runPrerender() {
 
       // 5. Ensure LCP image preload is at the top of <head>
       html = html.replace(/<link rel="preload" as="image"[^>]*>/g, '');
-      html = html.replace(
-        '<head>',
-        `<head>\n    <link rel="preload" as="image" href="${page.heroImage}" type="image/webp" fetchpriority="high" />`
-      );
+      if (page.heroImage) {
+        html = html.replace(
+          '<head>',
+          `<head>\n    <link rel="preload" as="image" href="${page.heroImage}" type="image/webp" fetchpriority="high" />`
+        );
+      }
 
       // 6. Replace any remaining .jpg with .webp in head meta tags
       html = html.replace(/hero-travel\.jpg/g, 'hero-travel.webp');

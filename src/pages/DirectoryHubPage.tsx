@@ -126,16 +126,6 @@ export const DirectoryHubPage: React.FC = () => {
 
       <main>
         <section className="directory-hero">
-          <img
-            src="/assets/hero-travel.webp"
-            alt=""
-            aria-hidden="true"
-            fetchPriority="high"
-            decoding="async"
-            width={640}
-            height={426}
-            className="directory-hero-bg"
-          />
           <div className="container directory-hero-grid">
             <div className="directory-hero-copy">
               <span className="directory-eyebrow"><Globe2 size={16} /> 여행 할인 정보 모음</span>
