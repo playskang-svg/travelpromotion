@@ -19,4 +19,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://travelpromotion.tipspedia.kr/sitemap.xml
+Sitemap: https://travel.tipspedia.kr/sitemap.xml

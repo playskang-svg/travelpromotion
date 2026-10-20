@@ -2,29 +2,29 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>여행할인백과 최신 여행 정보</title>
-    <link>https://travelpromotion.tipspedia.kr/</link>
+    <link>https://travel.tipspedia.kr/</link>
     <description>국가와 도시별 항공권, 숙소, 투어·입장권과 할인쿠폰 정보</description>
     <language>ko-KR</language>
     <lastBuildDate>Tue, 15 Sep 2026 00:00:00 +0900</lastBuildDate>
-    <atom:link href="https://travelpromotion.tipspedia.kr/rss.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://travel.tipspedia.kr/rss.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>일본 여행 특가·항공권·숙소 할인</title>
-      <link>https://travelpromotion.tipspedia.kr/japan/</link>
-      <guid isPermaLink="true">https://travelpromotion.tipspedia.kr/japan/</guid>
+      <link>https://travel.tipspedia.kr/japan/</link>
+      <guid isPermaLink="true">https://travel.tipspedia.kr/japan/</guid>
       <pubDate>Fri, 11 Sep 2026 00:00:00 +0900</pubDate>
       <description>도쿄·오사카·후쿠오카 숙소와 유니버설 스튜디오 재팬 입장권, 일본 항공권 검색을 안내합니다.</description>
     </item>
     <item>
       <title>베트남 다낭·하노이 여행 가이드</title>
-      <link>https://travelpromotion.tipspedia.kr/vietnam/</link>
-      <guid isPermaLink="true">https://travelpromotion.tipspedia.kr/vietnam/</guid>
+      <link>https://travel.tipspedia.kr/vietnam/</link>
+      <guid isPermaLink="true">https://travel.tipspedia.kr/vietnam/</guid>
       <pubDate>Wed, 23 Sep 2026 00:00:00 +0900</pubDate>
       <description>다낭·하노이 인기 볼거리와 무비자 체류·환전·유심 준비정보, 베트남 항공권 검색을 안내합니다.</description>
     </item>
     <item>
       <title>발리 여행 가이드</title>
-      <link>https://travelpromotion.tipspedia.kr/bali/</link>
-      <guid isPermaLink="true">https://travelpromotion.tipspedia.kr/bali/</guid>
+      <link>https://travel.tipspedia.kr/bali/</link>
+      <guid isPermaLink="true">https://travel.tipspedia.kr/bali/</guid>
       <pubDate>Wed, 23 Sep 2026 00:00:00 +0900</pubDate>
       <description>우붓·울루와뚜·스미냑 인기 볼거리와 도착비자(VOA) 준비정보, 발리 항공권 검색을 안내합니다.</description>
     </item>

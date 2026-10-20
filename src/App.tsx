@@ -9,7 +9,7 @@ const HongKongPage = lazy(() => import('./pages/HongKongPage').then((m) => ({ de
 const TaiwanPage = lazy(() => import('./pages/TaiwanPage').then((m) => ({ default: m.TaiwanPage })));
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 
-const SITE_ORIGIN = 'https://travelpromotion.tipspedia.kr';
+const SITE_ORIGIN = 'https://travel.tipspedia.kr';
 
 const normalizePath = (path: string) => {
   if (path === '/') return path;
