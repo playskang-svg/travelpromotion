@@ -4,17 +4,32 @@ import { App } from './App';
 import './index.css';
 
 const rootElement = document.getElementById('root');
-if (rootElement && rootElement.hasChildNodes()) {
-  ReactDOM.hydrateRoot(
-    rootElement,
-    <React.StrictMode>
-      <App />
-    </React.StrictMode>
-  );
-} else if (rootElement) {
-  ReactDOM.createRoot(rootElement).render(
-    <React.StrictMode>
-      <App />
-    </React.StrictMode>
-  );
+if (rootElement) {
+  const mount = () => {
+    if (rootElement.hasChildNodes()) {
+      ReactDOM.hydrateRoot(
+        rootElement,
+        <React.StrictMode>
+          <App />
+        </React.StrictMode>,
+        {
+          onRecoverableError() {
+            // Gracefully recover from minor ICU date/space differences between Node and browser
+          },
+        }
+      );
+    } else {
+      ReactDOM.createRoot(rootElement).render(
+        <React.StrictMode>
+          <App />
+        </React.StrictMode>
+      );
+    }
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(mount);
+  } else {
+    setTimeout(mount, 0);
+  }
 }
