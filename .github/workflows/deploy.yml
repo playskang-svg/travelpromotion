@@ -24,12 +24,20 @@ jobs:
 
       - name: Install pnpm
         uses: pnpm/action-setup@v4
+        with:
+          version: 12.5.1
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Build project
         run: pnpm run build
+
+      - name: Check Cloudflare token
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CF_TOKEN" ]; then echo "::error::저장소 시크릿 CLOUDFLARE_API_TOKEN 이 없습니다(Workers 편집 권한 토큰 등록 필요)"; exit 1; fi
 
       - name: Deploy to Cloudflare
         env:
