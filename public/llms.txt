@@ -10,7 +10,8 @@
 - [발리 여행 가이드](https://travel.tipspedia.kr/bali/): 우붓·울루와뚜·스미냑 볼거리, 도착비자(VOA) 준비정보, 발리 항공권 검색
 - [홍콩·마카오 여행 가이드](https://travel.tipspedia.kr/hongkong/): 입국 준비, 옥토퍼스 카드, 호텔 포함 패키지, 항공권 검색
 - [대만 타이베이 여행 가이드](https://travel.tipspedia.kr/taiwan/): 입국신고서(TWAC), 패키지·가이드투어, 항공권 검색
-- [정보 운영 원칙](https://travel.tipspedia.kr/about/): 정보 확인 기준과 제휴 관계 안내
+- [정보 운영 원칙](https://travel.tipspedia.kr/about/): 정보 확인 기준과 제휴 관계 안내
+- [출발 전 여행 준비 가이드 모음](https://travel.tipspedia.kr/guide/travel-prep-guides/): 환전·트래블카드, 공항 라운지, 해외로밍·이심(eSIM), 여행자보험, 예약 플랫폼 쿠폰·취소 규정 가이드
 
 ## 정보 기준
 

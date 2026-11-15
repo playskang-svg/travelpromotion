@@ -80,12 +80,10 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
             <a
               href={RELATED_SITES.travelCoupon}
               className="drawer-nav-item"
-              target="_blank"
-              rel="noopener noreferrer"
               onClick={onClose}
             >
               <TicketPercent size={18} color="#a855f7" />
-              <span>여행 할인쿠폰</span>
+              <span>출발 전 준비 가이드</span>
             </a>
             {showLikedButton && (
               <button

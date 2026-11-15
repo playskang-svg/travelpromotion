@@ -115,11 +115,9 @@ export const DirectoryHubPage: React.FC = () => {
           <a
             href={RELATED_SITES.travelCoupon}
             className="directory-coupon-link"
-            target="_blank"
-            rel="noopener noreferrer"
           >
             <TicketPercent size={17} />
-            <span>여행 할인쿠폰</span>
+            <span>출발 전 준비 가이드</span>
           </a>
         </div>
       </header>
@@ -256,7 +254,7 @@ export const DirectoryHubPage: React.FC = () => {
           id="travel-tips"
           eyebrow="출발 전 여행 준비"
           title="여행 준비정보 · 여행꿀팁"
-          description="환전과 트래블카드, 공항 라운지, 해외 데이터, 여행자보험까지 공식 안내를 확인해 정리한 글을 트래블쿠폰에서 이어서 볼 수 있습니다."
+          description="환전과 트래블카드, 공항 라운지, 해외 데이터, 여행자보험까지 공식 안내를 확인해 정리한 가이드를 이어서 볼 수 있습니다."
         />
 
         <FaqSection

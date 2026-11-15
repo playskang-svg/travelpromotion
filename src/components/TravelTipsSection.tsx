@@ -44,7 +44,7 @@ export const TravelTipsSection: React.FC<TravelTipsSectionProps> = ({ id, eyebro
                 <strong>{tip.title}</strong>
                 <p>{tip.summary}</p>
                 <span className="information-category-link">
-                  트래블쿠폰 여행꿀팁에서 읽기 <ArrowUpRight size={15} />
+                  가이드 읽기 <ArrowUpRight size={15} />
                 </span>
               </a>
             );
@@ -52,7 +52,7 @@ export const TravelTipsSection: React.FC<TravelTipsSectionProps> = ({ id, eyebro
         </div>
 
         <a className="travel-tips-more" href={RELATED_SITES.travelCouponTips}>
-          여행꿀팁 전체 보기 <ArrowUpRight size={15} />
+          출발 전 준비 가이드 전체 보기 <ArrowUpRight size={15} />
         </a>
       </div>
     </section>

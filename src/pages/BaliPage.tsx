@@ -22,7 +22,6 @@ import { FaqSection } from '../components/FaqSection';
 import { TravelTipsSection } from '../components/TravelTipsSection';
 import { TravelConnectSection } from '../components/TravelConnectSection';
 import { BALI_FAQS } from '../data/seo';
-import { RELATED_SITES } from '../data/sites';
 
 const HERO_IMAGE = '/assets/resort-bali.webp';
 
@@ -70,9 +69,8 @@ const BALI_QUICK_FACTS = [
     title: '공항·시내에서 유심 구매 가능',
     description:
       '응우라라이 국제공항이나 시내 통신사 대리점에서 현지 유심을 구매할 수 있고, 이심 지원 기종이라면 출국 전 미리 설치해 두면 도착 즉시 데이터를 쓸 수 있습니다.',
-    href: `${RELATED_SITES.travelCouponTips}/overseas-esim-guide`,
+    href: '/guide/esim-roaming-usim-compare-guide/',
     linkLabel: '이심 설치 가이드 보기',
-    external: true,
   },
   {
     icon: Plane,

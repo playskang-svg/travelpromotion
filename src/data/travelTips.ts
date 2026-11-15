@@ -1,7 +1,6 @@
 import { RELATED_SITES } from './sites';
 
-// 트래블쿠폰(travelcoupon.tipspedia.kr) '여행꿀팁' 글 목록.
-// 원본은 트래블쿠폰 저장소의 src/data/tipsData.ts 다. 글을 추가·수정하면 이 목록도 같이 고친다.
+// 출발 전 준비 가이드(public/guide/*). 2026-11-15 travelcoupon.tipspedia.kr 글을 합쳤다. 글을 추가·수정하면 이 목록도 같이 고친다.
 export type TravelTipTopic = '환전·카드' | '공항·라운지' | '로밍·유심' | '여행 준비';
 
 export interface TravelTip {
@@ -33,8 +32,8 @@ export const TRAVEL_TIPS: TravelTip[] = [
   {
     slug: 'incheon-airport-lounge-free-card',
     topic: '공항·라운지',
-    title: '인천공항 라운지 무료 카드, PP카드·라운지키·더라운지 방식 차이',
-    summary: '카드별 입장 방식과 전월 실적 조건, 마티나·스카이허브 위치와 현장 이용료를 정리했습니다.',
+    title: '인천공항 라운지 무료 입장 카드, 신용·체크카드와 이용권 가격 정리',
+    summary: '신용·체크카드별 입장 방식과 전월 실적 조건, 마티나·스카이허브 현장 이용료와 이용권 가격을 정리했습니다.',
   },
   {
     slug: 'airport-lounge-debit-card',
@@ -68,4 +67,16 @@ export const TRAVEL_TIPS: TravelTip[] = [
   },
 ];
 
-export const tipUrl = (slug: string) => `${RELATED_SITES.travelCouponTips}/${slug}`;
+/** 옛 travelcoupon 글 slug -> 이 사이트 가이드 경로 */
+const GUIDE_PATH: Record<string, string> = {
+  'hana-travelog-card-guide': '/guide/hana-travelog-card-guide/',
+  'europe-travel-card-guide': '/guide/europe-travel-card-guide/',
+  'shinhan-exchange-rate-discount': '/guide/shinhan-exchange-rate-discount-guide/',
+  'incheon-airport-lounge-free-card': '/guide/airport-lounge-free-entry-guide/',
+  'overseas-roaming-how-to': '/guide/overseas-roaming-guide/',
+  'overseas-esim-guide': '/guide/esim-roaming-usim-compare-guide/',
+  'travel-insurance-comparison-site': '/guide/travel-insurance-comparison-guide/',
+  'travel-insurance-flight-delay': '/guide/travel-insurance-flight-delay-guide/',
+};
+
+export const tipUrl = (slug: string) => GUIDE_PATH[slug] ?? RELATED_SITES.travelCouponTips;

@@ -46,12 +46,10 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
       <a
         className="bottom-nav-item"
         href={RELATED_SITES.travelCoupon}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="트래블쿠폰 여행 할인코드 사이트 열기"
+        aria-label="출발 전 여행 준비 가이드 열기"
       >
         <TicketPercent size={20} />
-        <span>할인쿠폰</span>
+        <span>준비가이드</span>
       </a>
 
       <button

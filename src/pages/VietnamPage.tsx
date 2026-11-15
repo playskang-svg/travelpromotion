@@ -22,7 +22,6 @@ import { FaqSection } from '../components/FaqSection';
 import { TravelTipsSection } from '../components/TravelTipsSection';
 import { TravelConnectSection } from '../components/TravelConnectSection';
 import { VIETNAM_FAQS } from '../data/seo';
-import { RELATED_SITES } from '../data/sites';
 
 // Da Nang Ba Na Hills 골든브릿지. 원본: https://unsplash.com/photos/a-bridge-over-a-river-WRvasYD88eM (Simon Van Rompaey)
 const HERO_IMAGE = '/assets/vietnam-danang.webp';
@@ -72,9 +71,8 @@ const VIETNAM_QUICK_FACTS = [
     title: '현지 유심 또는 이심(eSIM)',
     description:
       '공항·시내 대리점에서 현지 유심을 구매하거나, 출국 전 이심을 미리 설치해 도착 즉시 데이터를 쓸 수 있습니다. 기종별 지원 여부와 설치 순서는 이심 가이드에서 확인하세요.',
-    href: `${RELATED_SITES.travelCouponTips}/overseas-esim-guide`,
+    href: '/guide/esim-roaming-usim-compare-guide/',
     linkLabel: '이심 설치 가이드 보기',
-    external: true,
   },
   {
     icon: Plane,

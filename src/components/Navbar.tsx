@@ -48,10 +48,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           <a
             href={RELATED_SITES.travelCoupon}
             className="nav-item nav-item-coupon"
-            target="_blank"
-            rel="noopener noreferrer"
           >
-            여행 할인쿠폰
+            출발 전 준비 가이드
           </a>
         </nav>
 

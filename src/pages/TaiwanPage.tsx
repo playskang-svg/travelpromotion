@@ -22,7 +22,6 @@ import { FaqSection } from '../components/FaqSection';
 import { TravelTipsSection } from '../components/TravelTipsSection';
 import { TravelConnectSection } from '../components/TravelConnectSection';
 import { TAIWAN_FAQS } from '../data/seo';
-import { RELATED_SITES } from '../data/sites';
 
 // 대표 이미지는 사이트 공용 히어로(public/assets/hero-travel.jpg)를 쓴다.
 const HERO_IMAGE = '/assets/hero-travel.jpg';
@@ -69,9 +68,8 @@ const TAIWAN_QUICK_FACTS = [
     title: "도착 전에 데이터 준비",
     description:
       "지도·번역·교통 앱을 바로 쓰려면 출국 전에 이심을 설치하거나 로밍을 설정해 두는 것이 좋습니다. 기종별 지원 여부와 설치 순서는 이심 가이드에서 확인하세요.",
-    href: `${RELATED_SITES.travelCouponTips}/overseas-esim-guide`,
+    href: '/guide/esim-roaming-usim-compare-guide/',
     linkLabel: "이심 설치 가이드 보기",
-    external: true,
   },
   {
     icon: Plane,
