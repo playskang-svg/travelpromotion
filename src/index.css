@@ -3109,3 +3109,4 @@ a.btn-reserve {
 .tc-button { display: block; margin: 8px auto 0; width: min(100%, 260px); text-align: center; }
 .tc-button img { width: 100%; height: auto; display: block; margin: 0 auto; }
 .tc-disclosure { margin-top: 18px; font-size: 0.78rem; line-height: 1.7; color: #8b93a7; }
+.tc-button { border-radius: 16px; overflow: hidden; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
