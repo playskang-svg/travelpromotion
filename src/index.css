@@ -3093,3 +3093,19 @@ a.btn-reserve {
 .directory-card-title-link { color: inherit; text-decoration: none; }
 .directory-card-title-link:hover { color: var(--accent-amber); }
 
+
+/* 여행커넥트 상품 블록 */
+.tc-section .tc-group { margin-top: 22px; }
+.tc-group-title { font-size: 1.1rem; color: #fff; margin: 0 0 12px; padding-left: 10px; border-left: 3px solid #38bdf8; }
+.tc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.tc-card { background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.tc-card strong { color: #fff; font-size: 1.02rem; line-height: 1.45; }
+.tc-card p { margin: 0; color: #c7cee0; font-size: 0.9rem; line-height: 1.6; }
+.tc-badge { align-self: flex-start; font-size: 0.74rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+.tc-badge-guide { background: rgba(251, 191, 36, 0.16); color: #fbbf24; }
+.tc-price { color: #fff !important; font-weight: 800; font-size: 1.05rem !important; }
+.tc-price small { font-weight: 500; color: #8b93a7; font-size: 0.74rem; }
+.tc-date { font-size: 0.78rem !important; color: #8b93a7 !important; }
+.tc-button { display: block; margin: 8px auto 0; width: min(100%, 260px); text-align: center; }
+.tc-button img { width: 100%; height: auto; display: block; margin: 0 auto; }
+.tc-disclosure { margin-top: 18px; font-size: 0.78rem; line-height: 1.7; color: #8b93a7; }

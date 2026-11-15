@@ -20,6 +20,7 @@ import { Footer } from '../components/Footer';
 import { Toast, ToastMessage } from '../components/Toast';
 import { FaqSection } from '../components/FaqSection';
 import { TravelTipsSection } from '../components/TravelTipsSection';
+import { TravelConnectSection } from '../components/TravelConnectSection';
 import { TAIWAN_FAQS } from '../data/seo';
 import { RELATED_SITES } from '../data/sites';
 
@@ -230,6 +231,14 @@ export const TaiwanPage: React.FC = () => {
         </section>
 
         <PartnerStrip partners={TAIWAN_PARTNERS} />
+
+        <TravelConnectSection
+          title="타이베이 패키지·가이드투어 (여행커넥트)"
+          description="예류·스펀·지우펀을 한 번에 도는 패키지와 1일 버스 가이드투어를 골랐습니다."
+          groups={[
+            { id: 'tc-taipei', label: '타이베이 · 예류 · 스펀 · 지우펀', ids: ['tw-pkg-taipei5d', 'tw-guide-yehliu'] },
+          ]}
+        />
 
         <section className="information-category-section" id="taiwan-quick-facts" aria-labelledby="taiwan-quick-facts-heading">
           <div className="container">

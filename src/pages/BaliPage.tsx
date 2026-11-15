@@ -20,6 +20,7 @@ import { Footer } from '../components/Footer';
 import { Toast, ToastMessage } from '../components/Toast';
 import { FaqSection } from '../components/FaqSection';
 import { TravelTipsSection } from '../components/TravelTipsSection';
+import { TravelConnectSection } from '../components/TravelConnectSection';
 import { BALI_FAQS } from '../data/seo';
 import { RELATED_SITES } from '../data/sites';
 
@@ -225,6 +226,14 @@ export const BaliPage: React.FC = () => {
         </section>
 
         <PartnerStrip partners={BALI_PARTNERS} />
+
+        <TravelConnectSection
+          title="발리 호텔 포함 패키지 (여행커넥트)"
+          description="우붓·남부 투어와 마사지가 포함된 발리 6일 패키지입니다. 일정과 포함 사항은 상품 화면에서 확인하세요."
+          groups={[
+            { id: 'tc-bali', label: '발리 · 우붓 · 누사두아', ids: ['bali-pkg-moven'] },
+          ]}
+        />
 
         <section className="information-category-section" id="bali-quick-facts" aria-labelledby="bali-quick-facts-heading">
           <div className="container">

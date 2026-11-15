@@ -20,6 +20,7 @@ import { Footer } from '../components/Footer';
 import { Toast, ToastMessage } from '../components/Toast';
 import { FaqSection } from '../components/FaqSection';
 import { TravelTipsSection } from '../components/TravelTipsSection';
+import { TravelConnectSection } from '../components/TravelConnectSection';
 import { VIETNAM_FAQS } from '../data/seo';
 import { RELATED_SITES } from '../data/sites';
 
@@ -229,6 +230,15 @@ export const VietnamPage: React.FC = () => {
         </section>
 
         <PartnerStrip partners={VIETNAM_PARTNERS} />
+
+        <TravelConnectSection
+          title="다낭·하노이 호텔 포함 패키지 (여행커넥트)"
+          description="5성 호텔 포함 다낭·호이안 패키지와 하노이·하롱베이 패키지를 도시별로 골랐습니다. 포함 사항과 쇼핑·옵션 여부는 상품 화면에서 꼭 확인하세요."
+          groups={[
+            { id: 'tc-danang', label: '다낭 · 호이안', ids: ['danang-pkg-5star', 'danang-pkg-hoian'] },
+            { id: 'tc-hanoi', label: '하노이 · 하롱베이', ids: ['hanoi-pkg-halong'] },
+          ]}
+        />
 
         <section className="information-category-section" id="vietnam-quick-facts" aria-labelledby="vietnam-quick-facts-heading">
           <div className="container">

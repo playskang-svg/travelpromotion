@@ -20,6 +20,7 @@ import { Footer } from '../components/Footer';
 import { Toast, ToastMessage } from '../components/Toast';
 import { FaqSection } from '../components/FaqSection';
 import { TravelTipsSection } from '../components/TravelTipsSection';
+import { TravelConnectSection } from '../components/TravelConnectSection';
 import { HONGKONG_FAQS } from '../data/seo';
 import { RELATED_SITES } from '../data/sites';
 
@@ -231,6 +232,14 @@ export const HongKongPage: React.FC = () => {
         </section>
 
         <PartnerStrip partners={HONGKONG_PARTNERS} />
+
+        <TravelConnectSection
+          title="홍콩·마카오 호텔 포함 패키지 (여행커넥트)"
+          description="홍콩 단독 2박 4일과 마카오 1박을 묶은 3박 4일 패키지를 비교해 보세요."
+          groups={[
+            { id: 'tc-hongkong', label: '홍콩 · 마카오', ids: ['hk-pkg-2n4d', 'hk-pkg-macau'] },
+          ]}
+        />
 
         <section className="information-category-section" id="hongkong-quick-facts" aria-labelledby="hongkong-quick-facts-heading">
           <div className="container">

@@ -15,6 +15,7 @@ import { Footer } from '../components/Footer';
 import { Toast, ToastMessage } from '../components/Toast';
 import { FaqSection } from '../components/FaqSection';
 import { TravelTipsSection } from '../components/TravelTipsSection';
+import { TravelConnectSection } from '../components/TravelConnectSection';
 import { JAPAN_FAQS } from '../data/seo';
 
 // 일본 여행 준비와 직접 이어지는 글만 고른다. 유럽 트래블카드처럼 다른 지역 글은 뺀다.
@@ -213,6 +214,16 @@ export const JapanPage: React.FC = () => {
         </HeroSection>
 
         <PartnerStrip />
+
+        <TravelConnectSection
+          title="일본 호텔·패키지·가이드투어 (여행커넥트)"
+          description="도쿄·오사카·후쿠오카 온천 호텔 포함 패키지와 한국어 가이드 버스투어를 도시별로 골랐습니다. 항공권은 위 검색창에서 따로 확인하세요."
+          groups={[
+            { id: 'tc-tokyo', label: '도쿄 · 하코네 · 후지산', ids: ['tokyo-pkg-autumn', 'tokyo-guide-fuji'] },
+            { id: 'tc-osaka', label: '오사카 · 교토 · 고베', ids: ['osaka-pkg-onsen3', 'osaka-guide-kyoto'] },
+            { id: 'tc-fukuoka', label: '후쿠오카 · 유후인 · 벳푸 온천', ids: ['fukuoka-pkg-ryokan', 'fukuoka-guide-yufuin'] },
+          ]}
+        />
 
         {/* Magazine-style featured picks */}
         {featuredLarge && featuredSmall.length > 0 && (

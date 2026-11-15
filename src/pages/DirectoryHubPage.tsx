@@ -35,24 +35,24 @@ const formatUpdatedAt = (date: string) => {
 
 const INFORMATION_CATEGORIES = [
   {
-    title: '항공권 할인코드',
+    title: '항공권 특가',
     description: '특가 항공권, 저렴한 예약 시점과 노선별 검색 정보를 모읍니다.',
     keywords: '항공권 특가 · 가격 비교',
     href: '/japan/#search-widget',
     icon: Plane,
   },
   {
-    title: '숙소 할인코드',
-    description: '호텔 특가, 숙박 쿠폰과 여행지별 위치 좋은 숙소를 정리합니다.',
-    keywords: '호텔 특가 · 숙박 쿠폰',
-    href: '/japan/#promotions',
+    title: '호텔·패키지',
+    description: '여행 커넥트 호텔 포함 패키지와 일본 숙소 할인코드를 도시별로 모았습니다.',
+    keywords: '호텔 포함 패키지 · 숙소 할인코드',
+    href: '/japan/#travel-connect',
     icon: BedDouble,
   },
   {
-    title: '투어·입장권 할인코드',
-    description: '현지 투어, 테마파크 입장권과 교통패스를 지역별로 모읍니다.',
-    keywords: '현지 투어 · 입장권 · 패스',
-    href: '/japan/#promotions',
+    title: '투어·입장권',
+    description: '한국어 가이드 버스투어, 테마파크 입장권과 교통패스를 지역별로 모읍니다.',
+    keywords: '가이드투어 · 입장권 · 패스',
+    href: '/japan/#tc-tokyo',
     icon: Tickets,
   },
   {
@@ -109,7 +109,7 @@ export const DirectoryHubPage: React.FC = () => {
             ))}
             <a href="/japan/#search-widget">항공권 할인</a>
             <a href="#travel-tips">여행 준비정보</a>
-            <a href="#latest-directory-heading">여행지 전체</a>
+            <a href="#latest-directory-heading">국가·도시 전체</a>
           </nav>
 
           <a
@@ -132,7 +132,7 @@ export const DirectoryHubPage: React.FC = () => {
               <h1>나라와 도시별로 찾는<br /><span className="text-gradient">여행할인백과</span></h1>
               <p>
                 새로 등록된 국가와 도시 여행 페이지를 한곳에 모았습니다.
-                원하는 지역을 고르면 숙소·입장권과 항공권 검색을 이어서 볼 수 있습니다.
+                원하는 지역을 고르면 호텔·패키지, 가이드투어·입장권과 항공권 검색을 이어서 볼 수 있습니다.
               </p>
             </div>
 
@@ -162,7 +162,7 @@ export const DirectoryHubPage: React.FC = () => {
                 <span className="directory-section-kicker">검색 수요 기반 정보 분류</span>
                 <h2 id="information-category-heading">여행 할인 정보를 주제별로 찾기</h2>
               </div>
-              <p>항공권부터 숙소, 현지 티켓과 출발 전 준비정보까지 한 흐름으로 묶었습니다.</p>
+              <p>항공권부터 호텔·패키지, 가이드투어·입장권과 출발 전 준비정보까지 한 흐름으로 묶었습니다.</p>
             </div>
 
             <div className="information-category-grid">
